@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: time-savings-on-travels
+    runtime: docker
+    plan: starter
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 3001
+      - key: APP_ID
+        value: b5e92369-36d7-4a6c-b80e-ab1e0b05fea9
+      - key: VITE_APP_ID
+        value: b5e92369-36d7-4a6c-b80e-ab1e0b05fea9
+    disk:
+      name: travels-sqlite-data
+      mountPath: /app/server/data
+      sizeGB: 1

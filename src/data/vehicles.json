@@ -1,0 +1,143 @@
+[
+  {
+    "id": "veh-1",
+    "ownerId": "usr-demo",
+    "ownerEmail": "demo@travels.lk",
+    "ownerName": "K. Selvarajah",
+    "type": "van",
+    "brand": "Toyota",
+    "model": "HiAce KDH (High Roof)",
+    "year": 2021,
+    "seats": 14,
+    "isAC": true,
+    "contact": "0774128930",
+    "address": "Station Road, Mullaitivu",
+    "districtId": "mullaitivu",
+    "placeId": "mullaitivu",
+    "price": 18500,
+    "priceUnit": "day",
+    "extraDetails": "Dual AC, adjustable reclining seats, spacious luggage rack, Bluetooth audio, experienced driver fluent in Tamil & English.",
+    "photos": [
+      "/images/vehicle-van-kdh.jpg",
+      "/images/hero-mullaitivu-coast.jpg",
+      "/images/tourist-lighthouse-beach.jpg"
+    ]
+  },
+  {
+    "id": "veh-2",
+    "ownerId": "usr-siva",
+    "ownerEmail": "siva@travels.lk",
+    "ownerName": "S. Sivakumar",
+    "type": "car",
+    "brand": "Toyota",
+    "model": "Axio Hybrid",
+    "year": 2019,
+    "seats": 4,
+    "isAC": true,
+    "contact": "0718452310",
+    "address": "Hospital Junction, Puthukkudiyiruppu",
+    "districtId": "mullaitivu",
+    "placeId": "puthukudiyiruppu",
+    "price": 11500,
+    "priceUnit": "day",
+    "extraDetails": "Smooth hybrid ride, airport pickup & drop-off available, clean interior, USB charging ports.",
+    "photos": [
+      "/images/vehicle-car-sedan.jpg",
+      "/images/hero-mullaitivu-coast.jpg"
+    ]
+  },
+  {
+    "id": "veh-3",
+    "ownerId": "usr-demo",
+    "ownerEmail": "demo@travels.lk",
+    "ownerName": "N. Arulanantham",
+    "type": "bus",
+    "brand": "Toyota",
+    "model": "Coaster Deluxe (AC)",
+    "year": 2020,
+    "seats": 29,
+    "isAC": true,
+    "contact": "0779034512",
+    "address": "Main Street, Mulliyawalai",
+    "districtId": "mullaitivu",
+    "placeId": "mulliyawalai",
+    "price": 320,
+    "priceUnit": "km",
+    "extraDetails": "Full air conditioning, microphone & sound system for tours, wedding/pilgrimage trips, generous luggage compartment.",
+    "photos": [
+      "/images/hero-mullaitivu-coast.jpg",
+      "/images/vehicle-van-kdh.jpg",
+      "/images/tourist-wattappalai-kovil.jpg"
+    ]
+  },
+  {
+    "id": "veh-4",
+    "ownerId": "usr-mahen",
+    "ownerEmail": "mahendran@travels.lk",
+    "ownerName": "P. Mahendran",
+    "type": "van",
+    "brand": "Nissan",
+    "model": "Caravan NV350",
+    "year": 2017,
+    "seats": 12,
+    "isAC": false,
+    "contact": "0762348911",
+    "address": "A9 Junction, Mankulam",
+    "districtId": "mullaitivu",
+    "placeId": "mankulam",
+    "price": 13500,
+    "priceUnit": "day",
+    "extraDetails": "Ideal for budget family outings and group travel across A9 corridor. Roof carrier available on request.",
+    "photos": [
+      "/images/vehicle-van-kdh.jpg",
+      "/images/tourist-kokkilai-birds.jpg"
+    ]
+  },
+  {
+    "id": "veh-5",
+    "ownerId": "usr-jeya",
+    "ownerEmail": "jeyakanthan@travels.lk",
+    "ownerName": "R. Jeyakanthan",
+    "type": "car",
+    "brand": "Suzuki",
+    "model": "Wagon R Stingray",
+    "year": 2018,
+    "seats": 4,
+    "isAC": true,
+    "contact": "0775561290",
+    "address": "Temple Road, Vattapalai",
+    "districtId": "mullaitivu",
+    "placeId": "vattapalai",
+    "price": 9500,
+    "priceUnit": "day",
+    "extraDetails": "Fuel-efficient town & temple tour car, clean AC cabin, child-friendly seating.",
+    "photos": [
+      "/images/vehicle-car-sedan.jpg",
+      "/images/tourist-wattappalai-kovil.jpg"
+    ]
+  },
+  {
+    "id": "veh-6",
+    "ownerId": "usr-baskar",
+    "ownerEmail": "baskaran@travels.lk",
+    "ownerName": "T. Baskaran",
+    "type": "bus",
+    "brand": "Mitsubishi",
+    "model": "Rosa Mini Coach (AC)",
+    "year": 2018,
+    "seats": 29,
+    "isAC": true,
+    "contact": "0759123408",
+    "address": "Oddusuddan Town",
+    "districtId": "mullaitivu",
+    "placeId": "oddusuddan",
+    "price": 260,
+    "priceUnit": "km",
+    "extraDetails": "Genuine Mitsubishi Rosa AC coach, push-back seats, TV & audio entertainment, suitable for university & office excursions.",
+    "photos": [
+      "/images/hero-mullaitivu-coast.jpg",
+      "/images/tourist-maritime-museum.jpg",
+      "/images/vehicle-van-kdh.jpg"
+    ]
+  }
+]

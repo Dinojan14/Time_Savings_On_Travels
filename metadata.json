@@ -1,0 +1,6 @@
+{
+  "name": "Time Savings on Travels",
+  "description": "Trilingual travel platform for Mullaitivu and Northern Province, Sri Lanka: Bus Schedules, Vehicle Rentals, and Tourist Places with 3D previews.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

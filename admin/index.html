@@ -1,0 +1,869 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Master Admin Panel — Time Savings on Travels (Standalone)</title>
+    <link rel="icon" type="image/jpeg" href="http://localhost:3001/images/brand-logo.jpg" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              busNavy: '#0B2A5B',
+              vehicleMaroon: '#6B1A1A',
+              touristPurple: '#6A0572',
+              accentPurple: '#6A4FA3',
+              appBg: '#E8EEFB',
+            },
+          },
+        },
+      };
+    </script>
+  </head>
+  <body class="bg-appBg text-slate-900 min-h-screen antialiased">
+    <!-- LOGIN SCREEN -->
+    <div id="login-view" class="min-h-screen flex items-center justify-center p-4">
+      <div class="w-full max-w-md rounded-3xl bg-slate-900 text-white p-8 shadow-2xl border border-slate-700 space-y-6">
+        <div class="flex flex-col items-center text-center gap-3">
+          <div class="h-16 w-16 overflow-hidden rounded-full bg-busNavy ring-2 ring-emerald-400 shadow-lg">
+            <img
+              id="login-logo"
+              src="http://localhost:3001/images/brand-logo.jpg"
+              alt="Time Savings on Travels"
+              class="h-full w-full rounded-full object-cover scale-[1.32]"
+            />
+          </div>
+          <div>
+            <h1 class="text-xl font-extrabold">Master Admin Control File</h1>
+            <p class="text-xs text-slate-300 mt-1">
+              Standalone Private Admin App · M. Dinojan
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center justify-center gap-2">
+            <span id="login-app-id" class="rounded-full border border-slate-700 bg-slate-800 px-3 py-1 font-mono text-[11px] text-purple-200 break-all">
+              b5e92369-36d7-4a6c-b80e-ab1e0b05fea9
+            </span>
+            <span id="login-link-badge" class="rounded-full bg-slate-700 px-2.5 py-0.5 text-[11px] font-bold text-slate-200">
+              Checking link...
+            </span>
+          </div>
+        </div>
+
+        <div id="login-error" class="hidden rounded-xl border border-red-400/60 bg-red-950/70 px-4 py-2.5 text-xs font-semibold text-red-200"></div>
+
+        <form id="login-form" class="space-y-4">
+          <div>
+            <label for="api-url" class="block text-xs font-bold uppercase tracking-wide text-slate-300 mb-1">
+              Backend API Server URL
+            </label>
+            <input
+              id="api-url"
+              type="url"
+              value="http://localhost:3001"
+              class="w-full rounded-xl border border-slate-600 bg-slate-800 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:ring-2 focus:ring-emerald-400"
+            />
+          </div>
+          <div>
+            <label for="app-id-input" class="block text-xs font-bold uppercase tracking-wide text-slate-300 mb-1">
+              Linked App ID
+            </label>
+            <input
+              id="app-id-input"
+              type="text"
+              value="b5e92369-36d7-4a6c-b80e-ab1e0b05fea9"
+              class="w-full rounded-xl border border-slate-600 bg-slate-800 px-3.5 py-2.5 font-mono text-xs text-purple-200 focus:outline-none focus:ring-2 focus:ring-purple-400"
+            />
+          </div>
+          <div>
+            <label for="adm-email" class="block text-xs font-bold uppercase tracking-wide text-slate-300 mb-1">
+              Admin Email
+            </label>
+            <input
+              id="adm-email"
+              type="email"
+              required
+              placeholder="admin@travels.lk"
+              class="w-full rounded-xl border border-slate-600 bg-slate-800 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:ring-2 focus:ring-purple-400"
+            />
+          </div>
+          <div>
+            <label for="adm-pass" class="block text-xs font-bold uppercase tracking-wide text-slate-300 mb-1">
+              Password
+            </label>
+            <input
+              id="adm-pass"
+              type="password"
+              required
+              placeholder="••••••"
+              class="w-full rounded-xl border border-slate-600 bg-slate-800 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:ring-2 focus:ring-purple-400"
+            />
+          </div>
+          <button
+            type="submit"
+            class="w-full rounded-full bg-accentPurple py-3 text-sm font-bold text-white shadow hover:bg-purple-700 transition-colors"
+          >
+            Sign In to Master Admin
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- MAIN DASHBOARD -->
+    <div id="dash-view" class="hidden min-h-screen flex flex-col">
+      <header class="sticky top-0 z-30 bg-busNavy text-white shadow-md">
+        <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
+          <div class="flex items-center gap-3">
+            <span class="h-10 w-10 overflow-hidden rounded-full ring-2 ring-emerald-400 shrink-0">
+              <img
+                id="header-logo"
+                src="http://localhost:3001/images/brand-logo.jpg"
+                alt="Logo"
+                class="h-full w-full rounded-full object-cover scale-[1.32]"
+              />
+            </span>
+            <div>
+              <h1 class="text-base sm:text-lg font-extrabold leading-tight">
+                Master Admin Dashboard <span class="text-emerald-300 text-xs font-bold">(Standalone)</span>
+              </h1>
+              <p id="header-meta" class="text-[11px] text-blue-200"></p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="app-link-pill" class="rounded-full bg-purple-500/25 border border-purple-300/40 px-2.5 py-1 font-mono text-[10px] font-bold text-purple-100"></span>
+            <span id="sse-pill" class="rounded-full bg-emerald-500/20 border border-emerald-300/40 px-2.5 py-1 text-[11px] font-bold text-emerald-200">
+              ● Live Sync
+            </span>
+            <a
+              id="open-web-admin"
+              href="http://localhost:3001/admin/b5e92369-36d7-4a6c-b80e-ab1e0b05fea9"
+              target="_blank"
+              rel="noreferrer"
+              class="rounded-xl bg-accentPurple px-3 py-1.5 text-xs font-bold hover:bg-purple-700"
+            >
+              Web Portal
+            </a>
+            <button
+              id="refresh-btn"
+              type="button"
+              class="rounded-xl bg-white/15 px-3 py-1.5 text-xs font-bold hover:bg-white/25"
+            >
+              Refresh
+            </button>
+            <button
+              id="logout-btn"
+              type="button"
+              class="rounded-xl bg-red-600 px-3 py-1.5 text-xs font-bold hover:bg-red-700"
+            >
+              Sign Out
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <main class="mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6 space-y-6">
+        <div id="toast" class="hidden rounded-xl border border-emerald-300 bg-emerald-50 px-4 py-2.5 text-sm font-bold text-emerald-900 shadow-sm"></div>
+
+        <!-- STATS CARDS -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-7 gap-3" id="stats-grid"></div>
+
+        <!-- TABS -->
+        <div class="flex flex-wrap gap-2 border-b border-slate-300 pb-3" id="tabs-bar"></div>
+
+        <!-- TAB CONTENT -->
+        <section id="tab-body" class="space-y-4"></section>
+      </main>
+
+      <footer class="border-t border-slate-300 bg-white/70 py-4 text-center text-xs text-slate-600">
+        Time Savings on Travels — Standalone Master Admin · App ID: <span id="footer-app-id" class="font-mono"></span> · M. Dinojan · 0776403863 · dtnsiblingsdino@gmail.com
+      </footer>
+    </div>
+
+    <script>
+      const DEFAULT_APP_ID = 'b5e92369-36d7-4a6c-b80e-ab1e0b05fea9';
+      const TOKEN_KEY = 'tst_standalone_admin_token';
+      const API_KEY = 'tst_standalone_admin_api';
+      const APP_ID_KEY = 'tst_standalone_admin_app_id';
+
+      const state = {
+        apiUrl: localStorage.getItem(API_KEY) || 'http://localhost:3001',
+        appId: localStorage.getItem(APP_ID_KEY) || DEFAULT_APP_ID,
+        token: localStorage.getItem(TOKEN_KEY) || '',
+        user: null,
+        linkStatus: null,
+        tab: 'timekeepers',
+        busFilter: 'all',
+        liveReason: '',
+        users: [],
+        admins: [],
+        districts: [],
+        routes: [],
+        buses: [],
+        fleet: [],
+        vehicles: [],
+        touristPlaces: [],
+        feedback: [],
+        messages: [],
+        sse: null,
+      };
+
+      const $ = (id) => document.getElementById(id);
+
+      function esc(str) {
+        return String(str ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function showToast(msg, isError = false) {
+        const el = $('toast');
+        el.textContent = msg;
+        el.className = isError
+          ? 'rounded-xl border border-red-300 bg-red-50 px-4 py-2.5 text-sm font-bold text-red-900 shadow-sm'
+          : 'rounded-xl border border-emerald-300 bg-emerald-50 px-4 py-2.5 text-sm font-bold text-emerald-900 shadow-sm';
+        clearTimeout(el._timer);
+        el._timer = setTimeout(() => el.classList.add('hidden'), 4000);
+      }
+
+      async function api(path, options = {}) {
+        const headers = { 'Content-Type': 'application/json', ...(options.headers || {}) };
+        if (state.token) headers.Authorization = `Bearer ${state.token}`;
+        const res = await fetch(`${state.apiUrl}${path}`, { ...options, headers });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+        return data;
+      }
+
+      function applyBranding() {
+        const url = `${state.apiUrl}/images/brand-logo.jpg`;
+        $('login-logo').src = url;
+        $('header-logo').src = url;
+        $('login-app-id').textContent = state.appId;
+        $('footer-app-id').textContent = state.appId;
+        $('app-link-pill').textContent = `App: ${state.appId.slice(0, 8)}…`;
+        $('open-web-admin').href = `${state.apiUrl}/admin/${encodeURIComponent(state.appId)}`;
+      }
+
+      async function checkLinkStatus() {
+        const badge = $('login-link-badge');
+        try {
+          const data = await api(`/api/admin/${encodeURIComponent(state.appId)}/status`);
+          state.linkStatus = data;
+          badge.textContent = `● Linked (${data.adminCount} admin${data.adminCount === 1 ? '' : 's'})`;
+          badge.className = 'rounded-full bg-emerald-500/20 px-2.5 py-0.5 text-[11px] font-bold text-emerald-300';
+        } catch (err) {
+          state.linkStatus = null;
+          badge.textContent = `○ Link error: ${err.message}`;
+          badge.className = 'rounded-full bg-red-500/20 px-2.5 py-0.5 text-[11px] font-bold text-red-300';
+        }
+      }
+
+      function connectSSE() {
+        if (state.sse) state.sse.close();
+        try {
+          const es = new EventSource(`${state.apiUrl}/api/events`);
+          const pill = $('sse-pill');
+          es.addEventListener('connected', () => {
+            pill.textContent = '● Live Sync';
+            pill.className = 'rounded-full bg-emerald-500/20 border border-emerald-300/40 px-2.5 py-1 text-[11px] font-bold text-emerald-200';
+          });
+          es.onerror = () => {
+            pill.textContent = '○ Reconnecting';
+            pill.className = 'rounded-full bg-amber-500/20 border border-amber-300/40 px-2.5 py-1 text-[11px] font-bold text-amber-200';
+          };
+          ['buses:live', 'buses:changed', 'users:changed', 'vehicles:changed', 'tourist:changed'].forEach((evt) => {
+            es.addEventListener(evt, () => loadAll());
+          });
+          state.sse = es;
+        } catch {
+          // ignore
+        }
+      }
+
+      async function loadAll() {
+        try {
+          const [users, adminResp, linkStatus, districts, routes, buses, fleet, vehicles, touristPlaces, feedback, messages] =
+            await Promise.all([
+              api('/api/users'),
+              api(`/api/admin/${encodeURIComponent(state.appId)}/admins`),
+              api(`/api/admin/${encodeURIComponent(state.appId)}/status`),
+              api('/api/districts'),
+              api('/api/routes'),
+              api('/api/buses?all=1'),
+              api('/api/fleet'),
+              api('/api/vehicles'),
+              api('/api/tourist-places'),
+              api('/api/feedback'),
+              api('/api/contacts'),
+            ]);
+          Object.assign(state, {
+            users,
+            admins: adminResp.admins || [],
+            linkStatus,
+            districts,
+            routes,
+            buses,
+            fleet,
+            vehicles,
+            touristPlaces,
+            feedback,
+            messages,
+          });
+          render();
+        } catch (err) {
+          showToast(err.message || 'Failed to load data', true);
+        }
+      }
+
+      function renderStats() {
+        const pendingTk = state.users.filter((u) => u.role === 'timekeeper' && u.verificationStatus === 'pending').length;
+        const pendingBus = state.buses.filter((b) => b.status === 'pending').length;
+        const cancelled = state.buses.filter((b) => b.liveStatus === 'cancelled').length;
+        const cards = [
+          ['Pending Stations', pendingTk, 'bg-amber-50 border-amber-300 text-amber-900'],
+          ['Pending Buses', pendingBus, 'bg-purple-50 border-purple-200 text-purple-900'],
+          ['Cancelled Today', cancelled, 'bg-red-50 border-red-200 text-red-900'],
+          ['Fleet Buses', state.fleet.length, 'bg-blue-50 border-blue-200 text-busNavy'],
+          ['Rent Vehicles', state.vehicles.length, 'bg-rose-50 border-rose-200 text-vehicleMaroon'],
+          ['Tourist Places', state.touristPlaces.length, 'bg-emerald-50 border-emerald-200 text-emerald-900'],
+          ['Admins', state.admins.length, 'bg-indigo-50 border-indigo-200 text-indigo-900'],
+        ];
+        $('stats-grid').innerHTML = cards
+          .map(
+            ([label, count, cls]) => `
+            <div class="rounded-2xl border p-4 shadow-sm ${cls}">
+              <p class="text-2xl font-black tabular-nums">${count}</p>
+              <p class="text-xs font-bold mt-0.5">${label}</p>
+            </div>`
+          )
+          .join('');
+      }
+
+      function renderTabs() {
+        const tkCount = state.users.filter((u) => u.role === 'timekeeper').length;
+        const tabs = [
+          ['timekeepers', `Stations / Timekeepers (${tkCount})`],
+          ['buses', `Bus Timings & Live (${state.buses.length})`],
+          ['fleet', `Fleet Registry (${state.fleet.length})`],
+          ['vehicles', `Vehicles (${state.vehicles.length})`],
+          ['tourist', `Tourist Places (${state.touristPlaces.length})`],
+          ['messages', `Messages & Feedback (${state.messages.length + state.feedback.length})`],
+          ['admins', `Admins & App Link (${state.admins.length})`],
+        ];
+        $('tabs-bar').innerHTML = tabs
+          .map(
+            ([id, label]) => `
+            <button
+              type="button"
+              data-tab="${id}"
+              class="rounded-xl px-4 py-2 text-xs sm:text-sm font-bold transition-colors ${
+                state.tab === id
+                  ? 'bg-busNavy text-white shadow'
+                  : 'bg-white text-slate-800 border border-slate-300 hover:bg-slate-100'
+              }"
+            >${label}</button>`
+          )
+          .join('');
+        $('tabs-bar').querySelectorAll('button').forEach((btn) => {
+          btn.onclick = () => {
+            state.tab = btn.dataset.tab;
+            render();
+          };
+        });
+      }
+
+      function renderTimekeepers() {
+        const tks = state.users.filter((u) => u.role === 'timekeeper');
+        return `
+          <div class="overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-sm">
+            <table class="min-w-full divide-y divide-slate-200 text-left text-sm">
+              <thead class="bg-slate-100 text-xs font-bold uppercase text-slate-700">
+                <tr>
+                  <th class="px-4 py-3">Station / Name</th>
+                  <th class="px-4 py-3">District</th>
+                  <th class="px-4 py-3">Type & Permit Ref</th>
+                  <th class="px-4 py-3">Status</th>
+                  <th class="px-4 py-3 text-right">Action</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                ${tks
+                  .map(
+                    (u) => `
+                  <tr>
+                    <td class="px-4 py-3">
+                      <p class="font-bold text-slate-900">${esc(u.name)}</p>
+                      <p class="text-xs text-slate-500">${esc(u.email)} · ${esc(u.phone || '—')}</p>
+                    </td>
+                    <td class="px-4 py-3 capitalize font-semibold">${esc(u.districtId || '—')}<p class="text-xs font-normal text-slate-500">${esc(u.stationName || '')}</p></td>
+                    <td class="px-4 py-3"><span class="uppercase text-xs font-bold text-busNavy">${esc(u.operatorType || 'both')}</span><p class="font-mono text-xs text-slate-600">${esc(u.licenseRef || '—')}</p></td>
+                    <td class="px-4 py-3">
+                      <span class="rounded-full px-2.5 py-0.5 text-xs font-bold capitalize ${
+                        u.verificationStatus === 'approved'
+                          ? 'bg-emerald-100 text-emerald-800'
+                          : u.verificationStatus === 'rejected'
+                            ? 'bg-red-100 text-red-800'
+                            : 'bg-amber-100 text-amber-800'
+                      }">${esc(u.verificationStatus)}</span>
+                    </td>
+                    <td class="px-4 py-3 text-right space-x-1.5 whitespace-nowrap">
+                      <button data-tk-approve="${esc(u.id)}" class="rounded-lg bg-emerald-700 px-3 py-1.5 text-xs font-bold text-white hover:bg-emerald-800">Approve</button>
+                      <button data-tk-reject="${esc(u.id)}" class="rounded-lg bg-red-600 px-3 py-1.5 text-xs font-bold text-white hover:bg-red-700">Reject</button>
+                    </td>
+                  </tr>`
+                  )
+                  .join('')}
+              </tbody>
+            </table>
+          </div>`;
+      }
+
+      function renderBuses() {
+        const routeMap = new Map(state.routes.map((r) => [r.id, r]));
+        const list =
+          state.busFilter === 'all'
+            ? state.buses
+            : state.buses.filter((b) => (b.status || 'approved') === state.busFilter);
+        return `
+          <div class="flex flex-wrap items-center gap-2">
+            ${['all', 'pending', 'approved']
+              .map(
+                (f) => `<button data-bf="${f}" class="rounded-lg px-3 py-1.5 text-xs font-bold capitalize ${
+                  state.busFilter === f ? 'bg-busNavy text-white' : 'bg-white border border-slate-300 text-slate-700'
+                }">${f}</button>`
+              )
+              .join('')}
+            <input id="live-reason" value="${esc(state.liveReason)}" placeholder="Optional Travel On / Cancel note..." class="flex-1 min-w-[200px] rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-xs" />
+          </div>
+          <div class="overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-sm">
+            <table class="min-w-full divide-y divide-slate-200 text-left text-sm">
+              <thead class="bg-slate-100 text-xs font-bold uppercase text-slate-700">
+                <tr>
+                  <th class="px-4 py-3">Route & Bus Name</th>
+                  <th class="px-4 py-3">Type</th>
+                  <th class="px-4 py-3">Time</th>
+                  <th class="px-4 py-3">Live Status</th>
+                  <th class="px-4 py-3 text-right">Controls</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                ${list
+                  .map((b) => {
+                    const live = b.liveStatus || 'scheduled';
+                    const rowCls = live === 'cancelled' ? 'bg-red-50/70' : live === 'departed' ? 'bg-emerald-50/60' : '';
+                    return `
+                    <tr class="${rowCls}">
+                      <td class="px-4 py-2.5">
+                        <p class="font-bold text-slate-900">${esc(routeMap.get(b.routeId)?.label_en || b.routeId)}</p>
+                        <p class="text-xs text-slate-600">${esc(b.busName || '—')} ${b.ownerName ? `· Owner: ${esc(b.ownerName)}` : ''} ${b.liveReason ? `· ${esc(b.liveReason)}` : ''}</p>
+                      </td>
+                      <td class="px-4 py-2.5 text-xs font-bold uppercase">${esc(b.operator)} ${b.isAC ? '· AC' : ''}</td>
+                      <td class="px-4 py-2.5 font-bold tabular-nums">${esc(b.actualDeparture || b.departure)}</td>
+                      <td class="px-4 py-2.5">
+                        ${b.status === 'pending' ? '<span class="mr-1 rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-bold text-amber-800">Pending</span>' : ''}
+                        <span class="rounded-full px-2 py-0.5 text-[11px] font-bold ${
+                          live === 'departed' ? 'bg-emerald-600 text-white' : live === 'cancelled' ? 'bg-red-600 text-white' : 'bg-slate-200 text-slate-700'
+                        }">${esc(live)}</span>
+                      </td>
+                      <td class="px-4 py-2.5 text-right whitespace-nowrap space-x-1">
+                        ${b.status !== 'approved' ? `<button data-bus-approve="${esc(b.id)}" class="rounded-lg bg-purple-700 px-2 py-1 text-[11px] font-bold text-white">Approve</button>` : ''}
+                        <button data-bus-live="${esc(b.id)}" data-live-val="departed" class="rounded-lg bg-emerald-700 px-2 py-1 text-[11px] font-bold text-white">Travel On</button>
+                        <button data-bus-live="${esc(b.id)}" data-live-val="cancelled" class="rounded-lg bg-red-600 px-2 py-1 text-[11px] font-bold text-white">Cancel</button>
+                        ${live !== 'scheduled' ? `<button data-bus-live="${esc(b.id)}" data-live-val="scheduled" class="rounded-lg border border-slate-300 bg-white px-2 py-1 text-[11px] font-bold text-slate-700">Reset</button>` : ''}
+                        <button data-bus-del="${esc(b.id)}" class="rounded-lg bg-slate-800 px-2 py-1 text-[11px] font-bold text-white">Delete</button>
+                      </td>
+                    </tr>`;
+                  })
+                  .join('')}
+              </tbody>
+            </table>
+          </div>`;
+      }
+
+      function renderFleet() {
+        return `
+          <form id="fleet-form" class="rounded-2xl border border-blue-200 bg-white p-5 shadow-sm grid gap-3 sm:grid-cols-2 lg:grid-cols-6 items-end">
+            <input name="busName" required placeholder="Bus Name (DTN Travels)" class="rounded-xl border border-slate-300 px-3 py-2 text-xs" />
+            <input name="busNumber" required placeholder="Number (NP NC-4521)" class="rounded-xl border border-slate-300 px-3 py-2 text-xs" />
+            <input name="ownerName" required placeholder="Owner Name" class="rounded-xl border border-slate-300 px-3 py-2 text-xs" />
+            <input name="routePermitNo" placeholder="Permit No" class="rounded-xl border border-slate-300 px-3 py-2 text-xs" />
+            <select name="operator" class="rounded-xl border border-slate-300 px-3 py-2 text-xs font-semibold">
+              <option value="private">Private</option>
+              <option value="sltb">SLTB / CTB</option>
+            </select>
+            <button type="submit" class="rounded-xl bg-busNavy px-4 py-2 text-xs font-bold text-white hover:bg-blue-950">+ Add Bus</button>
+          </form>
+          <div class="overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-sm">
+            <table class="min-w-full divide-y divide-slate-200 text-left text-sm">
+              <thead class="bg-slate-100 text-xs font-bold uppercase text-slate-700">
+                <tr>
+                  <th class="px-4 py-3">Bus Name</th>
+                  <th class="px-4 py-3">Number</th>
+                  <th class="px-4 py-3">Owner</th>
+                  <th class="px-4 py-3">Permit & Validity</th>
+                  <th class="px-4 py-3 text-right">Action</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                ${state.fleet
+                  .map(
+                    (f) => `
+                  <tr>
+                    <td class="px-4 py-3 font-bold">${esc(f.busName)} <span class="ml-1 rounded-full bg-slate-100 px-2 py-0.5 text-[10px] uppercase">${esc(f.operator)}${f.isAC ? ' · AC' : ''}</span></td>
+                    <td class="px-4 py-3 font-mono text-xs font-bold text-busNavy">${esc(f.busNumber)}</td>
+                    <td class="px-4 py-3">${esc(f.ownerName)}</td>
+                    <td class="px-4 py-3 text-xs font-mono">${esc(f.routePermitNo || '—')} <span class="text-slate-500 font-sans">(${esc(f.permitValidUntil || '—')})</span></td>
+                    <td class="px-4 py-3 text-right"><button data-flt-del="${esc(f.id)}" class="rounded-lg bg-red-600 px-2.5 py-1 text-xs font-bold text-white">Delete</button></td>
+                  </tr>`
+                  )
+                  .join('')}
+              </tbody>
+            </table>
+          </div>`;
+      }
+
+      function renderVehicles() {
+        return `
+          <div class="overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-sm">
+            <table class="min-w-full divide-y divide-slate-200 text-left text-sm">
+              <thead class="bg-slate-100 text-xs font-bold uppercase text-slate-700">
+                <tr>
+                  <th class="px-4 py-3">Vehicle</th>
+                  <th class="px-4 py-3">Owner</th>
+                  <th class="px-4 py-3">Contact</th>
+                  <th class="px-4 py-3">Price</th>
+                  <th class="px-4 py-3 text-right">Action</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                ${state.vehicles
+                  .map(
+                    (v) => `
+                  <tr>
+                    <td class="px-4 py-3 font-bold">${esc(v.brand)} ${esc(v.model)} (${esc(v.year)}) · ${esc(v.type).toUpperCase()}</td>
+                    <td class="px-4 py-3 text-xs">${esc(v.ownerName)}<p class="text-slate-500">${esc(v.ownerEmail)}</p></td>
+                    <td class="px-4 py-3 text-xs font-mono">${esc(v.contact)}</td>
+                    <td class="px-4 py-3 font-bold text-vehicleMaroon">LKR ${Number(v.price).toLocaleString()} / ${esc(v.priceUnit || 'day')}</td>
+                    <td class="px-4 py-3 text-right"><button data-veh-del="${esc(v.id)}" class="rounded-lg bg-red-600 px-2.5 py-1 text-xs font-bold text-white">Delete</button></td>
+                  </tr>`
+                  )
+                  .join('')}
+              </tbody>
+            </table>
+          </div>`;
+      }
+
+      function renderTourist() {
+        return `
+          <form id="tp-form" class="rounded-2xl border border-purple-200 bg-white p-5 shadow-sm grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            <input name="name_en" required placeholder="Place Name" class="rounded-xl border border-slate-300 px-3 py-2 text-xs" />
+            <select name="districtId" class="rounded-xl border border-slate-300 px-3 py-2 text-xs font-semibold">
+              ${state.districts.map((d) => `<option value="${esc(d.id)}">${esc(d.name_en)}</option>`).join('')}
+            </select>
+            <input name="category" value="Nature & Lagoon" placeholder="Category" class="rounded-xl border border-slate-300 px-3 py-2 text-xs" />
+            <button type="submit" class="rounded-xl bg-touristPurple px-4 py-2 text-xs font-bold text-white">+ Add Place</button>
+            <textarea name="description_en" required rows="2" placeholder="Short description..." class="sm:col-span-2 lg:col-span-4 rounded-xl border border-slate-300 px-3 py-2 text-xs"></textarea>
+          </form>
+          <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            ${state.touristPlaces
+              .map(
+                (tp) => `
+              <div class="flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white p-3.5 shadow-sm">
+                <div class="flex items-center gap-3 min-w-0">
+                  <img src="${esc(tp.photos?.[0]?.startsWith('/') ? state.apiUrl + tp.photos[0] : tp.photos?.[0] || '')}" class="h-12 w-16 rounded-lg object-cover shrink-0 bg-slate-100" alt="" />
+                  <div class="min-w-0">
+                    <p class="truncate text-sm font-bold">${esc(tp.name_en)}</p>
+                    <p class="text-xs text-slate-500 capitalize">${esc(tp.districtId)} · ${tp.photos?.length || 0} photos</p>
+                  </div>
+                </div>
+                <button data-tp-del="${esc(tp.id)}" class="rounded-lg bg-red-50 px-2.5 py-1.5 text-xs font-bold text-red-700 hover:bg-red-100">Delete</button>
+              </div>`
+              )
+              .join('')}
+          </div>`;
+      }
+
+      function renderMessages() {
+        return `
+          <div class="grid gap-6 lg:grid-cols-2">
+            <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm space-y-3">
+              <h3 class="text-base font-bold text-busNavy">Contact Messages (${state.messages.length})</h3>
+              ${state.messages.length === 0 ? '<p class="text-xs text-slate-500">No messages yet.</p>' : state.messages.map((m) => `<div class="rounded-xl bg-slate-50 p-3 border border-slate-100 text-xs space-y-1"><p class="font-bold text-slate-900">${esc(m.subject)} — ${esc(m.name)}</p><p class="text-slate-500">${esc(m.email)}</p><p class="text-slate-700">${esc(m.message)}</p></div>`).join('')}
+            </div>
+            <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm space-y-3">
+              <h3 class="text-base font-bold text-accentPurple">Passenger Feedback (${state.feedback.length})</h3>
+              ${state.feedback.length === 0 ? '<p class="text-xs text-slate-500">No feedback yet.</p>' : state.feedback.map((f) => `<div class="rounded-xl bg-slate-50 p-3 border border-slate-100 text-xs space-y-1"><p class="font-bold text-slate-900">★ ${esc(f.rating)}/5 · <span class="uppercase">${esc(f.category)}</span></p><p class="text-slate-700">${esc(f.comment)}</p></div>`).join('')}
+            </div>
+          </div>`;
+      }
+
+      function renderAdmins() {
+        return `
+          <div class="grid gap-6 lg:grid-cols-12">
+            <form id="admin-create-form" class="lg:col-span-5 rounded-2xl border border-purple-200 bg-white p-5 shadow-sm space-y-3">
+              <div>
+                <h3 class="text-base font-extrabold text-slate-900">Create Linked Admin</h3>
+                <p class="text-xs text-slate-500">Linked App ID: <span class="font-mono">${esc(state.appId)}</span></p>
+              </div>
+              <input name="name" required placeholder="Full Name" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs" />
+              <input name="email" type="email" required placeholder="Email Address" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs" />
+              <input name="password" type="password" required minlength="6" placeholder="Password (min 6 chars)" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs" />
+              <div class="grid grid-cols-2 gap-2">
+                <input name="phone" placeholder="Phone (optional)" class="rounded-xl border border-slate-300 px-3 py-2 text-xs" />
+                <input name="licenseRef" placeholder="License Ref (optional)" class="rounded-xl border border-slate-300 px-3 py-2 text-xs" />
+              </div>
+              <input name="stationName" value="Master Admin Desk" placeholder="Desk / Station Name" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs" />
+              <button type="submit" class="w-full rounded-full bg-accentPurple px-4 py-2.5 text-xs font-bold text-white hover:bg-purple-800">+ Create Admin Account</button>
+            </form>
+            <div class="lg:col-span-7 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h3 class="text-base font-extrabold text-slate-900">Registered Admins (${state.admins.length})</h3>
+                ${state.linkStatus?.envAdminConfigured ? '<span class="rounded-full bg-emerald-100 px-2.5 py-0.5 text-[11px] font-bold text-emerald-800">Env Admin Active</span>' : ''}
+              </div>
+              <div class="divide-y divide-slate-100">
+                ${state.admins
+                  .map((adm) => {
+                    const isPrimary = adm.id === 'usr-admin';
+                    const isSelf = state.user && adm.id === state.user.id;
+                    return `
+                    <div class="flex flex-wrap items-center justify-between gap-2 py-3 text-sm">
+                      <div class="min-w-0">
+                        <p class="font-bold text-slate-900">
+                          ${esc(adm.name)}
+                          ${isPrimary ? '<span class="ml-1 rounded-full bg-purple-100 px-2 py-0.5 text-[10px] font-bold uppercase text-accentPurple">Primary</span>' : ''}
+                          ${isSelf ? '<span class="ml-1 rounded-full bg-blue-100 px-2 py-0.5 text-[10px] font-bold uppercase text-busNavy">You</span>' : ''}
+                        </p>
+                        <p class="font-mono text-xs text-slate-600">${esc(adm.email)}</p>
+                        <p class="text-[11px] text-slate-500">${esc([adm.stationName, adm.phone, adm.licenseRef].filter(Boolean).join(' · '))}</p>
+                      </div>
+                      ${!isPrimary && !isSelf ? `<button data-adm-del="${esc(adm.id)}" class="rounded-lg bg-red-600 px-2.5 py-1 text-xs font-bold text-white">Remove</button>` : ''}
+                    </div>`;
+                  })
+                  .join('')}
+              </div>
+            </div>
+          </div>`;
+      }
+
+      async function runAction(fn, okMsg) {
+        try {
+          await fn();
+          if (okMsg) showToast(okMsg);
+          await loadAll();
+        } catch (err) {
+          showToast(err.message || 'Action failed', true);
+        }
+      }
+
+      function bindBodyEvents() {
+        const body = $('tab-body');
+        body.querySelectorAll('[data-tk-approve]').forEach((b) => {
+          b.onclick = () => runAction(
+            () => api(`/api/users/${b.dataset.tkApprove}/status`, { method: 'PATCH', body: JSON.stringify({ status: 'approved' }) }),
+            'Station / Timekeeper APPROVED!'
+          );
+        });
+        body.querySelectorAll('[data-tk-reject]').forEach((b) => {
+          b.onclick = () => runAction(
+            () => api(`/api/users/${b.dataset.tkReject}/status`, { method: 'PATCH', body: JSON.stringify({ status: 'rejected' }) }),
+            'Station / Timekeeper rejected.'
+          );
+        });
+        body.querySelectorAll('[data-bf]').forEach((b) => {
+          b.onclick = () => {
+            state.busFilter = b.dataset.bf;
+            render();
+          };
+        });
+        const reasonEl = $('live-reason');
+        if (reasonEl) reasonEl.oninput = (e) => (state.liveReason = e.target.value);
+        body.querySelectorAll('[data-bus-approve]').forEach((b) => {
+          b.onclick = () => runAction(
+            () => api(`/api/buses/${b.dataset.busApprove}/status`, { method: 'PATCH', body: JSON.stringify({ status: 'approved' }) }),
+            'Bus timing approved & live!'
+          );
+        });
+        body.querySelectorAll('[data-bus-live]').forEach((b) => {
+          b.onclick = () => {
+            const val = b.dataset.liveVal;
+            const reason = state.liveReason;
+            state.liveReason = '';
+            return runAction(
+              () => api(`/api/buses/${b.dataset.busLive}/live`, { method: 'PATCH', body: JSON.stringify({ liveStatus: val, reason }) }),
+              `Live status updated to: ${val}`
+            );
+          };
+        });
+        body.querySelectorAll('[data-bus-del]').forEach((b) => {
+          b.onclick = () => runAction(
+            () => api(`/api/buses/${b.dataset.busDel}`, { method: 'DELETE' }),
+            'Bus timing deleted.'
+          );
+        });
+        body.querySelectorAll('[data-flt-del]').forEach((b) => {
+          b.onclick = () => runAction(
+            () => api(`/api/fleet/${b.dataset.fltDel}`, { method: 'DELETE' }),
+            'Fleet bus removed.'
+          );
+        });
+        body.querySelectorAll('[data-veh-del]').forEach((b) => {
+          b.onclick = () => runAction(
+            () => api(`/api/vehicles/${b.dataset.vehDel}`, { method: 'DELETE' }),
+            'Vehicle deleted.'
+          );
+        });
+        body.querySelectorAll('[data-tp-del]').forEach((b) => {
+          b.onclick = () => runAction(
+            () => api(`/api/tourist-places/${b.dataset.tpDel}`, { method: 'DELETE' }),
+            'Tourist place removed.'
+          );
+        });
+        body.querySelectorAll('[data-adm-del]').forEach((b) => {
+          b.onclick = () => runAction(
+            () => api(`/api/admin/${encodeURIComponent(state.appId)}/admins/${encodeURIComponent(b.dataset.admDel)}`, { method: 'DELETE' }),
+            'Admin account removed.'
+          );
+        });
+        const fltForm = $('fleet-form');
+        if (fltForm) {
+          fltForm.onsubmit = (e) => {
+            e.preventDefault();
+            const fd = new FormData(fltForm);
+            return runAction(
+              () => api('/api/fleet', { method: 'POST', body: JSON.stringify(Object.fromEntries(fd)) }),
+              'Bus added to Fleet Registry!'
+            );
+          };
+        }
+        const tpForm = $('tp-form');
+        if (tpForm) {
+          tpForm.onsubmit = (e) => {
+            e.preventDefault();
+            const fd = new FormData(tpForm);
+            const obj = Object.fromEntries(fd);
+            return runAction(
+              () => api('/api/tourist-places', { method: 'POST', body: JSON.stringify({ ...obj, photos: ['/images/hero-mullaitivu-coast.jpg'] }) }),
+              'Tourist place added!'
+            );
+          };
+        }
+        const admForm = $('admin-create-form');
+        if (admForm) {
+          admForm.onsubmit = (e) => {
+            e.preventDefault();
+            const fd = new FormData(admForm);
+            return runAction(
+              () => api(`/api/admin/${encodeURIComponent(state.appId)}/admins`, { method: 'POST', body: JSON.stringify(Object.fromEntries(fd)) }),
+              'New admin account created!'
+            );
+          };
+        }
+      }
+
+      function render() {
+        renderStats();
+        renderTabs();
+        let html = '';
+        if (state.tab === 'timekeepers') html = renderTimekeepers();
+        else if (state.tab === 'buses') html = renderBuses();
+        else if (state.tab === 'fleet') html = renderFleet();
+        else if (state.tab === 'vehicles') html = renderVehicles();
+        else if (state.tab === 'tourist') html = renderTourist();
+        else if (state.tab === 'messages') html = renderMessages();
+        else if (state.tab === 'admins') html = renderAdmins();
+        $('tab-body').innerHTML = html;
+        bindBodyEvents();
+      }
+
+      async function enterDashboard() {
+        $('login-view').classList.add('hidden');
+        $('dash-view').classList.remove('hidden');
+        $('header-meta').textContent = `${state.user.name} (${state.user.email}) · API: ${state.apiUrl}`;
+        applyBranding();
+        connectSSE();
+        await loadAll();
+      }
+
+      $('api-url').value = state.apiUrl;
+      $('app-id-input').value = state.appId;
+      applyBranding();
+      checkLinkStatus();
+
+      $('api-url').addEventListener('change', () => {
+        state.apiUrl = $('api-url').value.trim().replace(/\/$/, '');
+        applyBranding();
+        checkLinkStatus();
+      });
+      $('app-id-input').addEventListener('change', () => {
+        state.appId = $('app-id-input').value.trim() || DEFAULT_APP_ID;
+        applyBranding();
+        checkLinkStatus();
+      });
+
+      $('login-form').onsubmit = async (e) => {
+        e.preventDefault();
+        const errEl = $('login-error');
+        errEl.classList.add('hidden');
+        state.apiUrl = $('api-url').value.trim().replace(/\/$/, '');
+        state.appId = $('app-id-input').value.trim() || DEFAULT_APP_ID;
+        localStorage.setItem(API_KEY, state.apiUrl);
+        localStorage.setItem(APP_ID_KEY, state.appId);
+        applyBranding();
+        try {
+          await api(`/api/admin/${encodeURIComponent(state.appId)}/status`);
+          const res = await api('/api/auth/login', {
+            method: 'POST',
+            body: JSON.stringify({
+              email: $('adm-email').value.trim(),
+              password: $('adm-pass').value,
+            }),
+          });
+          if (res.user.role !== 'admin') {
+            throw new Error('Restricted: Master Admin account required.');
+          }
+          state.token = res.token;
+          state.user = res.user;
+          localStorage.setItem(TOKEN_KEY, res.token);
+          await enterDashboard();
+        } catch (err) {
+          errEl.textContent = err.message || 'Sign in failed';
+          errEl.classList.remove('hidden');
+        }
+      };
+
+      $('refresh-btn').onclick = () => loadAll();
+      $('logout-btn').onclick = async () => {
+        await api('/api/auth/logout', { method: 'POST' }).catch(() => {});
+        if (state.sse) state.sse.close();
+        state.token = '';
+        state.user = null;
+        localStorage.removeItem(TOKEN_KEY);
+        $('dash-view').classList.add('hidden');
+        $('login-view').classList.remove('hidden');
+        checkLinkStatus();
+      };
+
+      // Restore existing session automatically
+      if (state.token) {
+        api('/api/auth/me')
+          .then((res) => {
+            if (res.user && res.user.role === 'admin') {
+              state.user = res.user;
+              enterDashboard();
+            } else {
+              localStorage.removeItem(TOKEN_KEY);
+              state.token = '';
+            }
+          })
+          .catch(() => {
+            localStorage.removeItem(TOKEN_KEY);
+            state.token = '';
+          });
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,53 @@
+{
+  "name": "time-savings-on-travels",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "node server/index.mjs",
+    "dev:client": "vite",
+    "dev:server": "node server/index.mjs",
+    "start": "node server/index.mjs",
+    "admin": "node server/admin.mjs",
+    "admin:create": "node server/admin.mjs --create-admin",
+    "supabase:seed": "node supabase/seed.mjs",
+    "build": "tsc -b && vite build",
+    "lint": "tsc --noEmit",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@google/model-viewer": "^4.0.0",
+    "@hookform/resolvers": "^3.9.1",
+    "@supabase/supabase-js": "^2.121.0",
+    "@types/express": "^5.0.6",
+    "date-fns": "^3.6.0",
+    "express": "^5.3.0",
+    "i18next": "^24.0.0",
+    "leaflet": "^1.9.4",
+    "lucide-react": "^0.468.0",
+    "react": "^18.3.1",
+    "react-day-picker": "^9.4.3",
+    "react-dom": "^18.3.1",
+    "react-hook-form": "^7.54.0",
+    "react-i18next": "^15.1.3",
+    "react-leaflet": "^4.2.1",
+    "react-router-dom": "^6.28.0",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@types/leaflet": "^1.9.14",
+    "@types/react": "^18.3.1",
+    "@types/react-dom": "^18.3.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "autoprefixer": "^10.4.20",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.16",
+    "typescript": "^5.6.3",
+    "vite": "^6.0.3"
+  },
+  "description": "A responsive, trilingual (**English**, **தமிழ்**, **සිංහල**) travel information web application focused on **Mullaitivu District** and connected corridors in **Northern Province, Sri Lanka**, built with React 18, Vite, TypeScript, Tailwind CSS, Leaflet, i18next, and `@google/model-viewer`.",
+  "main": "postcss.config.js",
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}

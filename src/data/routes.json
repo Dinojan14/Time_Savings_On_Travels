@@ -1,0 +1,437 @@
+[
+  {
+    "id": "mtv-jaf-ptk",
+    "from": "mullaitivu",
+    "to": "jaffna",
+    "via": "Puthukkudiyiruppu / Udayarkaddu / Paranthan / A9",
+    "via_ta": "புதுக்குடியிருப்பு / உடையார்கட்டு / பரந்தன் / A9",
+    "via_si": "පුදුකුඩිඉරිප්පු / උදයර්කට්ටු / පරන්තන් / A9",
+    "stopIds": ["mullaitivu", "selvapuram", "vadduvagal", "mullivaikal", "manduvil", "puthukudiyiruppu", "kaiveli", "udayarkaddu", "visuvamadu", "redpana", "dharmapuram", "paranthan", "elephant_pass", "pallai", "kodikamam", "chavakachcheri", "jaffna"],
+    "waypoints": [
+      [9.2671, 80.8142], [9.2540, 80.8050], [9.2865, 80.8040], [9.3095, 80.7810],
+      [9.3160, 80.7350], [9.3145, 80.6928], [9.3220, 80.6620], [9.3350, 80.6350],
+      [9.3590, 80.5940], [9.3830, 80.5580], [9.4150, 80.4850], [9.4355, 80.4025],
+      [9.5200, 80.4000], [9.6160, 80.3400], [9.6710, 80.2280], [9.6600, 80.1600],
+      [9.6615, 80.0255]
+    ],
+    "label_en": "Mullaitivu → Jaffna (via A35 Puthukkudiyiruppu & Paranthan)",
+    "label_ta": "முல்லைத்தீவு → யாழ்ப்பாணம் (A35 புதுக்குடியிருப்பு & பரந்தன் வழி)",
+    "label_si": "මුලතිව් → යාපනය (A35 පුදුකුඩිඉරිප්පු සහ පරන්තන් හරහා)",
+    "distanceKm": 160,
+    "durationMinutes": 211
+  },
+  {
+    "id": "mtv-jaf-mankulam",
+    "from": "mullaitivu",
+    "to": "jaffna",
+    "via": "Oddusuddan / Mankulam / Kilinochchi",
+    "via_ta": "ஒட்டுசுட்டான் / மாங்குளம் / கிளிநொச்சி",
+    "via_si": "ඔඩ්ඩුසුඩාන් / මාන්කුලම් / කිලිනොච්චි",
+    "stopIds": ["mullaitivu", "unnappilavu", "silawathai", "mancholai", "thaneerutru", "mulliyawalai", "karuvellankandal", "koolamurippu", "oddusuddan", "karuppaddamurippu", "mankulam", "murikandy", "iranamadu", "kilinochchi", "paranthan", "elephant_pass", "kodikamam", "chavakachcheri", "jaffna"],
+    "waypoints": [
+      [9.2671, 80.8142], [9.2602, 80.8035], [9.2480, 80.7880], [9.2395, 80.7775],
+      [9.2298, 80.7660], [9.2233, 80.7520], [9.2055, 80.7130], [9.1840, 80.6845],
+      [9.1560, 80.6515], [9.1530, 80.5250], [9.1265, 80.4480], [9.2550, 80.4080],
+      [9.3220, 80.3940], [9.3803, 80.3770], [9.4355, 80.4025], [9.5200, 80.4000],
+      [9.6710, 80.2280], [9.6600, 80.1600], [9.6615, 80.0255]
+    ],
+    "label_en": "Mullaitivu → Jaffna (via A34 Mankulam & Kilinochchi)",
+    "label_ta": "முல்லைத்தீவு → யாழ்ப்பாணம் (மாங்குளம் & கிளிநொச்சி வழி)",
+    "label_si": "මුලතිව් → යාපනය (මාන්කුලම් සහ කිලිනොච්චි හරහා)",
+    "distanceKm": 154,
+    "durationMinutes": 206
+  },
+  {
+    "id": "mtv-jaf-vattapalai",
+    "from": "mullaitivu",
+    "to": "jaffna",
+    "via": "Silawathai / Mulliyawalai / Vattapalai / Puthukkudiyiruppu",
+    "via_ta": "சிலாவத்தை / முள்ளியவளை / வற்றாப்பளை / புதுக்குடியிருப்பு",
+    "via_si": "සිලාවත්ත / මුල්ලියාවලෙයි / වට්ටප්පලෙයි / පුදුකුඩිඉරිප්පු",
+    "stopIds": ["mullaitivu", "unnappilavu", "silawathai", "mancholai", "thaneerutru", "mulliyawalai", "vattapalai", "keppapilavu", "puthukudiyiruppu", "kaiveli", "redpana", "paranthan", "pallai", "kodikamam", "chavakachcheri", "jaffna"],
+    "waypoints": [
+      [9.2671, 80.8142], [9.2602, 80.8035], [9.2480, 80.7880], [9.2395, 80.7775],
+      [9.2298, 80.7660], [9.2233, 80.7520], [9.2225, 80.7932], [9.2570, 80.7350],
+      [9.3145, 80.6928], [9.3220, 80.6620], [9.3830, 80.5580], [9.4355, 80.4025],
+      [9.6160, 80.3400], [9.6710, 80.2280], [9.6600, 80.1600], [9.6615, 80.0255]
+    ],
+    "label_en": "Mullaitivu → Jaffna (via Mulliyawalai & Vattapalai)",
+    "label_ta": "முல்லைத்தீவு → யாழ்ப்பாணம் (முள்ளியவளை & வற்றாப்பளை வழி)",
+    "label_si": "මුලතිව් → යාපනය (මුල්ලියාවලෙයි සහ වට්ටප්පලෙයි හරහා)",
+    "distanceKm": 138,
+    "durationMinutes": 189
+  },
+  {
+    "id": "jaf-mtv-ptk",
+    "from": "jaffna",
+    "to": "mullaitivu",
+    "via": "Kodikamam / Paranthan / Udayarkaddu / Puthukkudiyiruppu",
+    "via_ta": "கொடிகாமம் / பரந்தன் / உடையார்கட்டு / புதுக்குடியிருப்பு",
+    "via_si": "කොඩිකාමම් / පරන්තන් / උදයර්කට්ටු / පුදුකුඩිඉරිප්පු",
+    "stopIds": ["jaffna", "chavakachcheri", "kodikamam", "pallai", "elephant_pass", "paranthan", "dharmapuram", "redpana", "visuvamadu", "udayarkaddu", "kaiveli", "puthukudiyiruppu", "manduvil", "mullivaikal", "vadduvagal", "selvapuram", "mullaitivu"],
+    "waypoints": [
+      [9.6615, 80.0255], [9.6600, 80.1600], [9.6710, 80.2280], [9.6160, 80.3400],
+      [9.5200, 80.4000], [9.4355, 80.4025], [9.4150, 80.4850], [9.3830, 80.5580],
+      [9.3590, 80.5940], [9.3350, 80.6350], [9.3220, 80.6620], [9.3145, 80.6928],
+      [9.3160, 80.7350], [9.3095, 80.7810], [9.2865, 80.8040], [9.2540, 80.8050],
+      [9.2671, 80.8142]
+    ],
+    "label_en": "Jaffna → Mullaitivu (via Paranthan & Puthukkudiyiruppu)",
+    "label_ta": "யாழ்ப்பாணம் → முல்லைத்தீவு (பரந்தன் & புதுக்குடியிருப்பு வழி)",
+    "label_si": "යාපනය → මුලතිව් (පරන්තන් සහ පුදුකුඩිඉරිප්පු හරහා)",
+    "distanceKm": 160,
+    "durationMinutes": 195
+  },
+  {
+    "id": "mulliyawalai-mtv-jaf",
+    "from": "mulliyawalai",
+    "to": "jaffna",
+    "via": "Silawathai / Mullaitivu / Puthukkudiyiruppu / Paranthan",
+    "via_ta": "சிலாவத்தை / முல்லைத்தீவு / புதுக்குடியிருப்பு / பரந்தன்",
+    "via_si": "සිලාවත්ත / මුලතිව් / පුදුකුඩිඉරිප්පු / පරන්තන්",
+    "stopIds": ["mulliyawalai", "thaneerutru", "mancholai", "silawathai", "unnappilavu", "mullaitivu", "selvapuram", "vadduvagal", "manduvil", "puthukudiyiruppu", "kaiveli", "udayarkaddu", "visuvamadu", "redpana", "paranthan", "elephant_pass", "pallai", "kodikamam", "chavakachcheri", "jaffna"],
+    "waypoints": [
+      [9.2233, 80.7520], [9.2298, 80.7660], [9.2395, 80.7775], [9.2480, 80.7880],
+      [9.2602, 80.8035], [9.2671, 80.8142], [9.2540, 80.8050], [9.2865, 80.8040],
+      [9.3160, 80.7350], [9.3145, 80.6928], [9.3350, 80.6350], [9.3830, 80.5580],
+      [9.4355, 80.4025], [9.5200, 80.4000], [9.6160, 80.3400], [9.6710, 80.2280],
+      [9.6600, 80.1600], [9.6615, 80.0255]
+    ],
+    "label_en": "Mulliyawalai → Jaffna (via Mullaitivu & PTK)",
+    "label_ta": "முள்ளியவளை → யாழ்ப்பாணம் (முல்லைத்தீவு & PTK வழி)",
+    "label_si": "මුල්ලියාවලෙයි → යාපනය (මුලතිව් සහ PTK හරහා)",
+    "distanceKm": 168,
+    "durationMinutes": 215
+  },
+  {
+    "id": "muththaiyankaddu-jaf",
+    "from": "oddusuddan",
+    "to": "jaffna",
+    "via": "Muththaiyankaddu / Puthukkudiyiruppu / Paranthan",
+    "via_ta": "முத்தையன்கட்டு / புதுக்குடியிருப்பு / பரந்தன்",
+    "via_si": "මුත්තයන්කට්ටු / පුදුකුඩිඉරිප්පු / පරන්තන්",
+    "stopIds": ["oddusuddan", "muththaiyankaddu", "puthukudiyiruppu", "kaiveli", "udayarkaddu", "visuvamadu", "redpana", "paranthan", "elephant_pass", "kodikamam", "chavakachcheri", "jaffna"],
+    "waypoints": [
+      [9.1560, 80.6515], [9.2280, 80.6480], [9.3145, 80.6928], [9.3350, 80.6350],
+      [9.3830, 80.5580], [9.4355, 80.4025], [9.5200, 80.4000], [9.6710, 80.2280],
+      [9.6600, 80.1600], [9.6615, 80.0255]
+    ],
+    "label_en": "Oddusuddan → Jaffna (via Muththaiyankaddu & PTK)",
+    "label_ta": "ஒட்டுசுட்டான் → யாழ்ப்பாணம் (முத்தையன்கட்டு வழி)",
+    "label_si": "ඔඩ්ඩුසුඩාන් → යාපනය (මුත්තයන්කට්ටු හරහා)",
+    "distanceKm": 129,
+    "durationMinutes": 170
+  },
+  {
+    "id": "mtv-vavuniya-vattapalai",
+    "from": "mullaitivu",
+    "to": "vavuniya",
+    "via": "Unnappilavu / Silawathai / Mancholai / Thaneerutru / Mulliyawalai / Karuvellankandal / Koolamurippu / Oddusuddan / Nedunkeny",
+    "via_ta": "உன்னாப்பளவு / சிலாவத்தை / மாஞ்சோலை / தண்ணீருற்று / முள்ளியவளை / கருவேலங்கண்டல் / கூலாமுறிப்பு / ஒட்டுசுட்டான் / நெடுங்கேணி",
+    "via_si": "උන්නාපිලවු / සිලාවත්ත / මාන්චෝලෙයි / තන්නීරුට්ටු / මුල්ලියාවලෙයි / කරුවේලන්කණ්ඩල් / කූලාමුරිප්පු / ඔඩ්ඩුසුඩාන් / නෙදුන්කේනි",
+    "stopIds": ["mullaitivu", "unnappilavu", "silawathai", "mancholai", "thaneerutru", "vattapalai", "mulliyawalai", "karuvellankandal", "koolamurippu", "oddusuddan", "nedunkeny", "puliyankulam", "omanthai", "vavuniya"],
+    "waypoints": [
+      [9.2671, 80.8142], [9.2602, 80.8035], [9.2480, 80.7880], [9.2395, 80.7775],
+      [9.2298, 80.7660], [9.2225, 80.7932], [9.2233, 80.7520], [9.2055, 80.7130],
+      [9.1840, 80.6845], [9.1560, 80.6515], [8.9960, 80.6620], [8.9650, 80.5260],
+      [8.8820, 80.5020], [8.7514, 80.4971]
+    ],
+    "label_en": "Mullaitivu → Vavuniya (Route 1: via Oddusuddan & Nedunkeny)",
+    "label_ta": "முல்லைத்தீவு → வவுனியா (வழி 1: ஒட்டுசுட்டான் & நெடுங்கேணி)",
+    "label_si": "මුලතිව් → වවුනියාව (මාර්ගය 1: ඔඩ්ඩුසුඩාන් සහ නෙදුන්කේනි)",
+    "distanceKm": 77.9,
+    "durationMinutes": 165
+  },
+  {
+    "id": "mtv-vavuniya-thanduvan",
+    "from": "mullaitivu",
+    "to": "vavuniya",
+    "via": "Mulliyawalai / Kodalikallu / Thanduvan / Nedunkeny",
+    "via_ta": "முள்ளியவளை / கோடாலிக்கல்லு / தண்டுவான் / நெடுங்கேணி",
+    "via_si": "මුල්ලියාවලෙයි / කෝඩාලිකල්ලු / තන්ඩුවාන් / නෙදුන්කේනි",
+    "stopIds": ["mullaitivu", "unnappilavu", "silawathai", "mancholai", "thaneerutru", "mulliyawalai", "kodalikallu", "thanduvan", "nedunkeny", "puliyankulam", "omanthai", "vavuniya"],
+    "waypoints": [
+      [9.2671, 80.8142], [9.2602, 80.8035], [9.2480, 80.7880], [9.2395, 80.7775],
+      [9.2298, 80.7660], [9.2233, 80.7520], [9.1680, 80.7150], [9.1180, 80.6920],
+      [8.9960, 80.6620], [8.9650, 80.5260], [8.8820, 80.5020], [8.7514, 80.4971]
+    ],
+    "label_en": "Mullaitivu → Vavuniya (Route 2: via Thanduvan & Kodalikallu)",
+    "label_ta": "முல்லைத்தீவு → வவுனியா (வழி 2: தண்டுவான் & கோடாலிக்கல்லு)",
+    "label_si": "මුලතිව් → වවුනියාව (මාර්ගය 2: තන්ඩුවාන් සහ කෝඩාලිකල්ලු)",
+    "distanceKm": 74.4,
+    "durationMinutes": 175
+  },
+  {
+    "id": "vavuniya-mtv",
+    "from": "vavuniya",
+    "to": "mullaitivu",
+    "via": "Omanthai / Puliyankulam / Nedunkeny / Oddusuddan / Mulliyawalai",
+    "via_ta": "ஓமந்தை / புளியங்குளம் / நெடுங்கேணி / ஒட்டுசுட்டான்",
+    "via_si": "ඕමන්ත / පුලියන්කුලම් / නෙදුන්කේනි / ඔඩ්ඩුසුඩාන්",
+    "stopIds": ["vavuniya", "omanthai", "puliyankulam", "nedunkeny", "oddusuddan", "koolamurippu", "karuvellankandal", "mulliyawalai", "thaneerutru", "mancholai", "silawathai", "unnappilavu", "vattapalai", "mullaitivu"],
+    "waypoints": [
+      [8.7514, 80.4971], [8.8820, 80.5020], [8.9650, 80.5260], [8.9960, 80.6620],
+      [9.1560, 80.6515], [9.1840, 80.6845], [9.2055, 80.7130], [9.2233, 80.7520],
+      [9.2298, 80.7660], [9.2395, 80.7775], [9.2480, 80.7880], [9.2602, 80.8035],
+      [9.2225, 80.7932], [9.2671, 80.8142]
+    ],
+    "label_en": "Vavuniya → Mullaitivu (via Nedunkeny & Oddusuddan)",
+    "label_ta": "வவுனியா → முல்லைத்தீவு (நெடுங்கேணி & ஒட்டுசுட்டான் வழி)",
+    "label_si": "වවුනියාව → මුලතිව් (නෙදුන්කේනි සහ ඔඩ්ඩුසුඩාන් හරහා)",
+    "distanceKm": 77.9,
+    "durationMinutes": 165
+  },
+  {
+    "id": "ptk-vavuniya-oddusuddan",
+    "from": "puthukudiyiruppu",
+    "to": "vavuniya",
+    "via": "Oddusuddan / Nedunkeny / Puliyankulam",
+    "via_ta": "ஒட்டுசுட்டான் / நெடுங்கேணி / புளியங்குளம்",
+    "via_si": "ඔඩ්ඩුසුඩාන් / නෙදුන්කේනි / පුලියන්කුලම්",
+    "stopIds": ["puthukudiyiruppu", "oddusuddan", "nedunkeny", "puliyankulam", "vavuniya"],
+    "waypoints": [
+      [9.3145, 80.6928], [9.1560, 80.6515], [8.9960, 80.6620], [8.9650, 80.5260], [8.7514, 80.4971]
+    ],
+    "label_en": "Puthukkudiyiruppu → Vavuniya (via Oddusuddan & Nedunkeny)",
+    "label_ta": "புதுக்குடியிருப்பு → வவுனியா (ஒட்டுசுட்டான் வழி)",
+    "label_si": "පුදුකුඩිඉරිප්පු → වවුනියාව (ඔඩ්ඩුසුඩාන් හරහා)",
+    "distanceKm": 82,
+    "durationMinutes": 125
+  },
+  {
+    "id": "mtv-kilinochchi-ptk",
+    "from": "mullaitivu",
+    "to": "kilinochchi",
+    "via": "Selvapuram / Puthukkudiyiruppu / Udayarkaddu / Redpana / Paranthan",
+    "via_ta": "புதுக்குடியிருப்பு / உடையார்கட்டு / ரெட்பானா / பரந்தன்",
+    "via_si": "පුදුකුඩිඉරිප්පු / උදයර්කට්ටු / රෙඩ්පානා / පරන්තන්",
+    "stopIds": ["mullaitivu", "selvapuram", "vadduvagal", "manduvil", "puthukudiyiruppu", "kaiveli", "udayarkaddu", "visuvamadu", "redpana", "paranthan", "kilinochchi"],
+    "waypoints": [
+      [9.2671, 80.8142], [9.2540, 80.8050], [9.2865, 80.8040], [9.3160, 80.7350],
+      [9.3145, 80.6928], [9.3220, 80.6620], [9.3350, 80.6350], [9.3590, 80.5940],
+      [9.3830, 80.5580], [9.4355, 80.4025], [9.3803, 80.3770]
+    ],
+    "label_en": "Mullaitivu → Kilinochchi (via Puthukkudiyiruppu & Paranthan)",
+    "label_ta": "முல்லைத்தீவு → கிளிநொச்சி (புதுக்குடியிருப்பு & பரந்தன் வழி)",
+    "label_si": "මුලතිව් → කිලිනොච්චි (පුදුකුඩිඉරිප්පු සහ පරන්තන් හරහා)",
+    "distanceKm": 68,
+    "durationMinutes": 130
+  },
+  {
+    "id": "othiyamalai-kilinochchi",
+    "from": "othiyamalai",
+    "to": "kilinochchi",
+    "via": "Thanduvan / Oddusuddan / Mankulam / Murikandy",
+    "via_ta": "தண்டுவான் / ஒட்டுசுட்டான் / மாங்குளம் / முறிகண்டி",
+    "via_si": "තන්ඩුවාන් / ඔඩ්ඩුසුඩාන් / මාන්කුලම් / මුරිකණ්ඩි",
+    "stopIds": ["othiyamalai", "thanduvan", "oddusuddan", "karuppaddamurippu", "mankulam", "murikandy", "iranamadu", "kilinochchi"],
+    "waypoints": [
+      [9.0830, 80.6540], [9.1180, 80.6920], [9.1560, 80.6515], [9.1530, 80.5250],
+      [9.1265, 80.4480], [9.2550, 80.4080], [9.3220, 80.3940], [9.3803, 80.3770]
+    ],
+    "label_en": "Othiyamalai → Kilinochchi (via Mankulam & Murikandy)",
+    "label_ta": "ஒதியமலை → கிளிநொச்சி (மாங்குளம் & முறிகண்டி வழி)",
+    "label_si": "ඔතියමලෙයි → කිලිනොච්චි (මාන්කුලම් සහ මුරිකණ්ඩි හරහා)",
+    "distanceKm": 69.2,
+    "durationMinutes": 85
+  },
+  {
+    "id": "mtv-pointpedro-ptk",
+    "from": "mullaitivu",
+    "to": "point_pedro",
+    "via": "Puthukkudiyiruppu / Paranthan / Kodikamam",
+    "via_ta": "புதுக்குடியிருப்பு / பரந்தன் / கொடிகாமம்",
+    "via_si": "පුදුකුඩිඉරිප්පු / පරන්තන් / කොඩිකාමම්",
+    "stopIds": ["mullaitivu", "selvapuram", "vadduvagal", "manduvil", "puthukudiyiruppu", "kaiveli", "udayarkaddu", "visuvamadu", "redpana", "paranthan", "elephant_pass", "kodikamam", "point_pedro"],
+    "waypoints": [
+      [9.2671, 80.8142], [9.2865, 80.8040], [9.3145, 80.6928], [9.3350, 80.6350],
+      [9.3830, 80.5580], [9.4355, 80.4025], [9.5200, 80.4000], [9.6710, 80.2280],
+      [9.8167, 80.2333]
+    ],
+    "label_en": "Mullaitivu → Point Pedro (via PTK & Kodikamam)",
+    "label_ta": "முல்லைத்தீவு → பருத்தித்துறை (PTK & கொடிகாமம் வழி)",
+    "label_si": "මුලතිව් → පේදුරුතුඩුව (PTK සහ කොඩිකාමම් හරහා)",
+    "distanceKm": 127,
+    "durationMinutes": 165
+  },
+  {
+    "id": "mtv-pointpedro-keppapilavu",
+    "from": "mullaitivu",
+    "to": "point_pedro",
+    "via": "Silawathai / Mulliyawalai / Keppapilavu / PTK",
+    "via_ta": "சிலாவத்தை / முள்ளியவளை / கேப்பாப்பிலவு",
+    "via_si": "සිලාවත්ත / මුල්ලියාවලෙයි / කෙප්පාපිලවු",
+    "stopIds": ["mullaitivu", "silawathai", "mulliyawalai", "keppapilavu", "puthukudiyiruppu", "redpana", "paranthan", "kodikamam", "point_pedro"],
+    "waypoints": [
+      [9.2671, 80.8142], [9.2480, 80.7880], [9.2233, 80.7520], [9.2570, 80.7350],
+      [9.3145, 80.6928], [9.3830, 80.5580], [9.4355, 80.4025], [9.6710, 80.2280],
+      [9.8167, 80.2333]
+    ],
+    "label_en": "Mullaitivu → Point Pedro (via Keppapilavu)",
+    "label_ta": "முல்லைத்தீவு → பருத்தித்துறை (கேப்பாப்பிலவு வழி)",
+    "label_si": "මුලතිව් → පේදුරුතුඩුව (කෙප්පාපිලවු හරහා)",
+    "distanceKm": 134,
+    "durationMinutes": 220
+  },
+  {
+    "id": "mtv-mannar-paranthan",
+    "from": "mullaitivu",
+    "to": "mannar",
+    "via": "Puthukkudiyiruppu / Paranthan",
+    "via_ta": "புதுக்குடியிருப்பு / பரந்தன்",
+    "via_si": "පුදුකුඩිඉරිප්පු / පරන්තන්",
+    "stopIds": ["mullaitivu", "puthukudiyiruppu", "paranthan", "mannar"],
+    "waypoints": [
+      [9.2671, 80.8142], [9.3145, 80.6928], [9.4355, 80.4025], [8.9809, 79.9044]
+    ],
+    "label_en": "Mullaitivu → Mannar (Route 1: via Paranthan)",
+    "label_ta": "முல்லைத்தீவு → மன்னார் (வழி 1: பரந்தன் வழி)",
+    "label_si": "මුලතිව් → මන්නාරම (මාර්ගය 1: පරන්තන් හරහා)",
+    "distanceKm": 135,
+    "durationMinutes": 240
+  },
+  {
+    "id": "mtv-mannar-mankulam",
+    "from": "mullaitivu",
+    "to": "mannar",
+    "via": "Oddusuddan / Mankulam",
+    "via_ta": "ஒட்டுசுட்டான் / மாங்குளம்",
+    "via_si": "ඔඩ්ඩුසුඩාන් / මාන්කුලම්",
+    "stopIds": ["mullaitivu", "oddusuddan", "mankulam", "mannar"],
+    "waypoints": [
+      [9.2671, 80.8142], [9.1560, 80.6515], [9.1265, 80.4480], [8.9809, 79.9044]
+    ],
+    "label_en": "Mullaitivu → Mannar (Route 2: via Mankulam)",
+    "label_ta": "முல்லைத்தீவு → மன்னார் (வழி 2: மாங்குளம் வழி)",
+    "label_si": "මුලතිව් → මන්නාරම (මාර්ගය 2: මාන්කුලම් හරහා)",
+    "distanceKm": 118,
+    "durationMinutes": 230
+  },
+  {
+    "id": "mtv-thunukkai",
+    "from": "mullaitivu",
+    "to": "thunukkai",
+    "via": "Mulliyawalai / Oddusuddan / Mankulam / Mallavi",
+    "via_ta": "முள்ளியவளை / ஒட்டுசுட்டான் / மாங்குளம் / மல்லாவி",
+    "via_si": "මුල්ලියාවලෙයි / ඔඩ්ඩුසුඩාන් / මාන්කුලම් / මල්ලාවි",
+    "stopIds": ["mullaitivu", "unnappilavu", "silawathai", "mancholai", "thaneerutru", "mulliyawalai", "karuvellankandal", "koolamurippu", "oddusuddan", "mankulam", "mallavi", "thunukkai"],
+    "waypoints": [
+      [9.2671, 80.8142], [9.2602, 80.8035], [9.2480, 80.7880], [9.2395, 80.7775],
+      [9.2298, 80.7660], [9.2233, 80.7520], [9.2055, 80.7130], [9.1840, 80.6845],
+      [9.1560, 80.6515], [9.1265, 80.4480], [9.1330, 80.3080], [9.1510, 80.2680]
+    ],
+    "label_en": "Mullaitivu → Thunukkai (via Mankulam & Mallavi)",
+    "label_ta": "முல்லைத்தீவு → துணுக்காய் (மாங்குளம் & மல்லாவி வழி)",
+    "label_si": "මුලතිව් → තුනුක්කායි (මාන්කුලම් සහ මල්ලාවි හරහා)",
+    "distanceKm": 76,
+    "durationMinutes": 230
+  },
+  {
+    "id": "mtv-kokkilai",
+    "from": "mullaitivu",
+    "to": "kokkilai",
+    "via": "Alampil / Semmalai / Nayaru",
+    "via_ta": "அளம்பில் / செம்மலை / நாயாறு",
+    "via_si": "අලම්පිල් / සෙම්මලෙයි / නායාරු",
+    "stopIds": ["mullaitivu", "alampil", "semmalai", "nayaru", "kokkilai"],
+    "waypoints": [
+      [9.2671, 80.8142], [9.1620, 80.8550], [9.1050, 80.8840], [9.0600, 80.8920], [8.9910, 80.9460]
+    ],
+    "label_en": "Mullaitivu → Kokkilai (Coastal Route)",
+    "label_ta": "முல்லைத்தீவு → கொக்கிளாய் (கடற்கரை வழி)",
+    "label_si": "මුලතිව් → කොක්කිලායි (වෙරළබඩ මාර්ගය)",
+    "distanceKm": 42,
+    "durationMinutes": 120
+  },
+  {
+    "id": "mtv-kumulamunai",
+    "from": "mullaitivu",
+    "to": "kumulamunai",
+    "via": "Mulliyawalai",
+    "via_ta": "முள்ளியவளை",
+    "via_si": "මුල්ලියාවලෙයි",
+    "stopIds": ["mullaitivu", "unnappilavu", "silawathai", "mancholai", "thaneerutru", "mulliyawalai", "kumulamunai"],
+    "waypoints": [
+      [9.2671, 80.8142], [9.2602, 80.8035], [9.2480, 80.7880], [9.2395, 80.7775],
+      [9.2298, 80.7660], [9.2233, 80.7520], [9.1460, 80.8080]
+    ],
+    "label_en": "Mullaitivu → Kumulamunai (via Mulliyawalai)",
+    "label_ta": "முல்லைத்தீவு → குமுழமுனை (முள்ளியவளை வழி)",
+    "label_si": "මුලතිව් → කුමුලමුනෙයි (මුල්ලියාවලෙයි හරහා)",
+    "distanceKm": 18,
+    "durationMinutes": 85
+  },
+  {
+    "id": "mtv-trinco",
+    "from": "mullaitivu",
+    "to": "trincomalee",
+    "via": "Alampil / Semmalai / Nayaru / Pulmoddai / Kuchchaveli / Nilaveli",
+    "via_ta": "அளம்பில் / செம்மலை / புல்மோட்டை / குச்சவெளி / நிலாவெளி",
+    "via_si": "අලම්පිල් / සෙම්මලෙයි / පුල්මොඩෙයි / කුච්චවේලි / නිලාවේලි",
+    "stopIds": ["mullaitivu", "alampil", "semmalai", "nayaru", "pulmoddai", "kuchchaveli", "nilaveli", "trincomalee"],
+    "waypoints": [
+      [9.2671, 80.8142], [9.1620, 80.8550], [9.1050, 80.8840], [9.0600, 80.8920],
+      [8.9320, 80.9850], [8.8220, 81.0960], [8.6930, 81.1920], [8.5874, 81.2152]
+    ],
+    "label_en": "Mullaitivu → Trincomalee (Coastal East Highway)",
+    "label_ta": "முல்லைத்தீவு → திருகோணமலை (கிழக்கு கடற்கரை வழி)",
+    "label_si": "මුලතිව් → ත්‍රිකුණාමලය (නැගෙනහිර වෙරළබඩ මාර්ගය)",
+    "distanceKm": 155,
+    "durationMinutes": 225
+  },
+  {
+    "id": "mtv-ampara",
+    "from": "mullaitivu",
+    "to": "ampara",
+    "via": "Alampil / Pulmoddai / Trincomalee / Batticaloa",
+    "via_ta": "அளம்பில் / புல்மோட்டை / திருகோணமலை / மட்டக்களப்பு",
+    "via_si": "අලම්පිල් / පුල්මොඩෙයි / ත්‍රිකුණාමලය / මඩකලපුව",
+    "stopIds": ["mullaitivu", "alampil", "semmalai", "nayaru", "pulmoddai", "kuchchaveli", "nilaveli", "trincomalee", "batticaloa", "ampara"],
+    "waypoints": [
+      [9.2671, 80.8142], [9.1620, 80.8550], [9.0600, 80.8920], [8.9320, 80.9850],
+      [8.8220, 81.0960], [8.6930, 81.1920], [8.5874, 81.2152], [7.7170, 81.7000],
+      [7.2975, 81.6747]
+    ],
+    "label_en": "Mullaitivu → Ampara (via Trincomalee & Batticaloa)",
+    "label_ta": "முல்லைத்தீவு → அம்பாறை (திருகோணமலை & மட்டக்களப்பு வழி)",
+    "label_si": "මුලතිව් → අම්පාර (ත්‍රිකුණාමලය සහ මඩකලපුව හරහා)",
+    "distanceKm": 373,
+    "durationMinutes": 494
+  },
+  {
+    "id": "mtv-colombo",
+    "from": "mullaitivu",
+    "to": "colombo",
+    "via": "Vavuniya / A9 Express",
+    "via_ta": "வவுனியா / ஏ9 விரைவுப் பாதை",
+    "via_si": "වවුනියාව / A9 අධිවේගී මාර්ගය",
+    "stopIds": ["mullaitivu", "unnappilavu", "silawathai", "mancholai", "thaneerutru", "mulliyawalai", "karuvellankandal", "koolamurippu", "oddusuddan", "vavuniya", "colombo"],
+    "waypoints": [
+      [9.2671, 80.8142], [9.2602, 80.8035], [9.2480, 80.7880], [9.2395, 80.7775],
+      [9.2298, 80.7660], [9.2233, 80.7520], [9.2055, 80.7130], [9.1840, 80.6845],
+      [9.1560, 80.6515], [8.7514, 80.4971], [6.9344, 79.8528]
+    ],
+    "label_en": "Mullaitivu → Colombo (Night Express via Vavuniya)",
+    "label_ta": "முல்லைத்தீவு → கொழும்பு (வவுனியா வழி)",
+    "label_si": "මුලතිව් → කොළඹ (වවුනියාව හරහා)",
+    "distanceKm": 325,
+    "durationMinutes": 390
+  },
+  {
+    "id": "mtv-tangalle",
+    "from": "mullaitivu",
+    "to": "tangalle",
+    "via": "Vavuniya / Kurunegala / Southern Express",
+    "via_ta": "வவுனியா / குருநாகல்",
+    "via_si": "වවුනියාව / කුරුණෑගල",
+    "stopIds": ["mullaitivu", "vavuniya", "tangalle"],
+    "waypoints": [
+      [9.2671, 80.8142], [8.7514, 80.4971], [6.0242, 80.7944]
+    ],
+    "label_en": "Mullaitivu → Tangalle (Long-Distance Express)",
+    "label_ta": "முல்லைத்தீவு → தங்கல்ல",
+    "label_si": "මුලතිව් → තංගල්ල",
+    "distanceKm": 440,
+    "durationMinutes": 600
+  }
+]

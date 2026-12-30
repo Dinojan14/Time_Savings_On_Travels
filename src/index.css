@@ -1,0 +1,45 @@
+@import 'leaflet/dist/leaflet.css';
+@import 'react-day-picker/style.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Inter', 'Noto Sans Tamil', 'Noto Sans Sinhala', system-ui, sans-serif;
+  }
+
+  *:focus-visible {
+    @apply outline-2 outline-offset-2 outline-accentPurple;
+  }
+}
+
+.rdp-root {
+  --rdp-accent-color: #0B2A5B;
+  --rdp-accent-background-color: #E8EEFB;
+}
+
+@keyframes kenburns {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.07) translate3d(-1%, -1%, 0);
+  }
+  100% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+.animate-kenburns {
+  animation: kenburns 14s ease-in-out infinite;
+}
+
+model-viewer {
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at 50% 35%, #ffffff 0%, #dce6fb 100%);
+  border-radius: 12px;
+}

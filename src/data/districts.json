@@ -1,0 +1,165 @@
+[
+  {
+    "id": "mullaitivu",
+    "name_en": "Mullaitivu",
+    "name_ta": "முல்லைத்தீவு",
+    "name_si": "මුලතිව්",
+    "hasFullData": true,
+    "places": [
+      { "id": "mullaitivu", "districtId": "mullaitivu", "name_en": "Mullaitivu Town", "name_ta": "முல்லைத்தீவு நகரம்", "name_si": "මුලතිව් නගරය", "lat": 9.2671, "lng": 80.8142, "isMainStand": true },
+      { "id": "selvapuram", "districtId": "mullaitivu", "name_en": "Selvapuram", "name_ta": "செல்வபுரம்", "name_si": "සෙල්වපුරම්", "lat": 9.2540, "lng": 80.8050 },
+      { "id": "vadduvagal", "districtId": "mullaitivu", "name_en": "Vadduvagal Bridge", "name_ta": "வட்டுவாகல் பாலம்", "name_si": "වට්ටුවාගල් පාලම", "lat": 9.2865, "lng": 80.8040 },
+      { "id": "mullivaikal", "districtId": "mullaitivu", "name_en": "Mullivaikkal", "name_ta": "முள்ளிவாய்க்கால்", "name_si": "මුල්ලිවයික්කාල්", "lat": 9.3095, "lng": 80.7810 },
+      { "id": "manduvil", "districtId": "mullaitivu", "name_en": "Manduvil", "name_ta": "மண்டுவில்", "name_si": "මණ්ඩුවිල්", "lat": 9.3160, "lng": 80.7350 },
+      { "id": "puthukudiyiruppu", "districtId": "mullaitivu", "name_en": "Puthukkudiyiruppu", "name_ta": "புதுக்குடியிருப்பு", "name_si": "පුදුකුඩිඉරිප්පු", "lat": 9.3145, "lng": 80.6928, "isMainStand": true },
+      { "id": "kaiveli", "districtId": "mullaitivu", "name_en": "Kaiveli", "name_ta": "கைவேலி", "name_si": "කයිවේලි", "lat": 9.3220, "lng": 80.6620 },
+      { "id": "udayarkaddu", "districtId": "mullaitivu", "name_en": "Udayarkaddu", "name_ta": "உடையார்கட்டு", "name_si": "උදයර්කට්ටු", "lat": 9.3350, "lng": 80.6350, "isMainStand": true },
+      { "id": "visuvamadu", "districtId": "mullaitivu", "name_en": "Visuvamadu", "name_ta": "விசுவமடு", "name_si": "විසුවමඩු", "lat": 9.3590, "lng": 80.5940 },
+      { "id": "redpana", "districtId": "mullaitivu", "name_en": "Redpana", "name_ta": "ரெட்பானா", "name_si": "රෙඩ්පානා", "lat": 9.3830, "lng": 80.5580, "isMainStand": true },
+      { "id": "unnappilavu", "districtId": "mullaitivu", "name_en": "Unnappilavu", "name_ta": "உன்னாப்பளவு", "name_si": "උන්නාපිලවු", "lat": 9.2602, "lng": 80.8035 },
+      { "id": "silawathai", "districtId": "mullaitivu", "name_en": "Silawathai", "name_ta": "சிலாவத்தை", "name_si": "සිලාවත්ත", "lat": 9.2480, "lng": 80.7880 },
+      { "id": "mancholai", "districtId": "mullaitivu", "name_en": "Mancholai", "name_ta": "மாஞ்சோலை", "name_si": "මාන්චෝලෙයි", "lat": 9.2395, "lng": 80.7775 },
+      { "id": "thaneerutru", "districtId": "mullaitivu", "name_en": "Thaneerutru", "name_ta": "தண்ணீருற்று", "name_si": "තන්නීරුට්ටු", "lat": 9.2298, "lng": 80.7660 },
+      { "id": "vattapalai", "districtId": "mullaitivu", "name_en": "Vattapalai", "name_ta": "வற்றாப்பளை", "name_si": "වට්ටප්පලෙයි", "lat": 9.2225, "lng": 80.7932, "isMainStand": true },
+      { "id": "mulliyawalai", "districtId": "mullaitivu", "name_en": "Mulliyawalai", "name_ta": "முள்ளியவளை", "name_si": "මුල්ලියාවලෙයි", "lat": 9.2233, "lng": 80.7520, "isMainStand": true },
+      { "id": "karuvellankandal", "districtId": "mullaitivu", "name_en": "Karuvellankandal", "name_ta": "கருவேலங்கண்டல்", "name_si": "කරුවේලන්කණ්ඩල්", "lat": 9.2055, "lng": 80.7130 },
+      { "id": "koolamurippu", "districtId": "mullaitivu", "name_en": "Koolamurippu", "name_ta": "கூலாமுறிப்பு", "name_si": "කූලාමුරිප්පු", "lat": 9.1840, "lng": 80.6845 },
+      { "id": "keppapilavu", "districtId": "mullaitivu", "name_en": "Keppapilavu", "name_ta": "கேப்பாப்பிலவு", "name_si": "කෙප්පාපිලවු", "lat": 9.2570, "lng": 80.7350 },
+      { "id": "mullikulam", "districtId": "mullaitivu", "name_en": "Mullikulam", "name_ta": "முள்ளிக்குளம்", "name_si": "මුල්ලිකුලම්", "lat": 9.2380, "lng": 80.7150 },
+      { "id": "oddusuddan", "districtId": "mullaitivu", "name_en": "Oddusuddan", "name_ta": "ஒட்டுசுட்டான்", "name_si": "ඔඩ්ඩුසුඩාන්", "lat": 9.1560, "lng": 80.6515, "isMainStand": true },
+      { "id": "muththaiyankaddu", "districtId": "mullaitivu", "name_en": "Muththaiyankaddu", "name_ta": "முத்தையன்கட்டு", "name_si": "මුත්තයන්කට්ටු", "lat": 9.2280, "lng": 80.6480 },
+      { "id": "karuppaddamurippu", "districtId": "mullaitivu", "name_en": "Karuppaddamurippu", "name_ta": "கருப்பட்டமுறிப்பு", "name_si": "කරුප්පඩ්ඩමුරිප්පු", "lat": 9.1530, "lng": 80.5250 },
+      { "id": "mankulam", "districtId": "mullaitivu", "name_en": "Mankulam", "name_ta": "மாங்குளம்", "name_si": "මාන්කුලම්", "lat": 9.1265, "lng": 80.4480, "isMainStand": true },
+      { "id": "kodalikallu", "districtId": "mullaitivu", "name_en": "Kodalikallu", "name_ta": "கோடாலிக்கல்லு", "name_si": "කෝඩාලිකල්ලු", "lat": 9.1680, "lng": 80.7150 },
+      { "id": "thanduvan", "districtId": "mullaitivu", "name_en": "Thanduvan", "name_ta": "தண்டுவான்", "name_si": "තන්ඩුවාන්", "lat": 9.1180, "lng": 80.6920 },
+      { "id": "othiyamalai", "districtId": "mullaitivu", "name_en": "Othiyamalai", "name_ta": "ஒதியமலை", "name_si": "ඔතියමලෙයි", "lat": 9.0830, "lng": 80.6540 },
+      { "id": "mallavi", "districtId": "mullaitivu", "name_en": "Mallavi", "name_ta": "மல்லாவி", "name_si": "මල්ලාවි", "lat": 9.1330, "lng": 80.3080, "isMainStand": true },
+      { "id": "thunukkai", "districtId": "mullaitivu", "name_en": "Thunukkai", "name_ta": "துணுக்காய்", "name_si": "තුනුක්කායි", "lat": 9.1510, "lng": 80.2680 },
+      { "id": "alampil", "districtId": "mullaitivu", "name_en": "Alampil", "name_ta": "அளம்பில்", "name_si": "අලම්පිල්", "lat": 9.1620, "lng": 80.8550 },
+      { "id": "kumulamunai", "districtId": "mullaitivu", "name_en": "Kumulamunai", "name_ta": "குமுழமுனை", "name_si": "කුමුලමුනෙයි", "lat": 9.1460, "lng": 80.8080 },
+      { "id": "semmalai", "districtId": "mullaitivu", "name_en": "Semmalai", "name_ta": "செம்மலை", "name_si": "සෙම්මලෙයි", "lat": 9.1050, "lng": 80.8840 },
+      { "id": "nayaru", "districtId": "mullaitivu", "name_en": "Nayaru / Janakapura", "name_ta": "நாயாறு / ஜனகபுர", "name_si": "නායාරු / ජනකපුර", "lat": 9.0600, "lng": 80.8920 },
+      { "id": "kokkilai", "districtId": "mullaitivu", "name_en": "Kokkilai", "name_ta": "கொக்கிளாய்", "name_si": "කොක්කිලායි", "lat": 8.9910, "lng": 80.9460, "isMainStand": true }
+    ]
+  },
+  {
+    "id": "jaffna",
+    "name_en": "Jaffna",
+    "name_ta": "யாழ்ப்பாணம்",
+    "name_si": "යාපනය",
+    "hasFullData": false,
+    "places": [
+      { "id": "jaffna", "districtId": "jaffna", "name_en": "Jaffna Central Bus Stand", "name_ta": "யாழ்ப்பாணம் பேருந்து நிலையம்", "name_si": "යාපනය බස් නැවතුම්පොළ", "lat": 9.6615, "lng": 80.0255, "isMainStand": true },
+      { "id": "chavakachcheri", "districtId": "jaffna", "name_en": "Chavakachcheri", "name_ta": "சாவகச்சேரி", "name_si": "චාවකච්චේරි", "lat": 9.6600, "lng": 80.1600 },
+      { "id": "kodikamam", "districtId": "jaffna", "name_en": "Kodikamam", "name_ta": "கொடிகாமம்", "name_si": "කොඩිකාමම්", "lat": 9.6710, "lng": 80.2280 },
+      { "id": "point_pedro", "districtId": "jaffna", "name_en": "Point Pedro", "name_ta": "பருத்தித்துறை", "name_si": "පේදුරුතුඩුව", "lat": 9.8167, "lng": 80.2333, "isMainStand": true }
+    ]
+  },
+  {
+    "id": "kilinochchi",
+    "name_en": "Kilinochchi",
+    "name_ta": "கிளிநொச்சி",
+    "name_si": "කිලිනොච්චි",
+    "hasFullData": false,
+    "places": [
+      { "id": "kilinochchi", "districtId": "kilinochchi", "name_en": "Kilinochchi Bus Stand", "name_ta": "கிளிநொச்சி பேருந்து நிலையம்", "name_si": "කිලිනොච්චි බස් නැවතුම්පොළ", "lat": 9.3803, "lng": 80.3770, "isMainStand": true },
+      { "id": "paranthan", "districtId": "kilinochchi", "name_en": "Paranthan Junction", "name_ta": "பரந்தன் சந்தி", "name_si": "පරන්තන් හන්දිය", "lat": 9.4355, "lng": 80.4025, "isMainStand": true },
+      { "id": "dharmapuram", "districtId": "kilinochchi", "name_en": "Dharmapuram", "name_ta": "தர்மபுரம்", "name_si": "ධර්මපුරම්", "lat": 9.4150, "lng": 80.4850 },
+      { "id": "elephant_pass", "districtId": "kilinochchi", "name_en": "Elephant Pass", "name_ta": "ஆனையிறவு", "name_si": "අලිමංකඩ", "lat": 9.5200, "lng": 80.4000 },
+      { "id": "pallai", "districtId": "kilinochchi", "name_en": "Pallai", "name_ta": "பளை", "name_si": "පලෙයි", "lat": 9.6160, "lng": 80.3400 },
+      { "id": "murikandy", "districtId": "kilinochchi", "name_en": "Murikandy", "name_ta": "முறிகண்டி", "name_si": "මුරිකණ්ඩි", "lat": 9.2550, "lng": 80.4080 },
+      { "id": "iranamadu", "districtId": "kilinochchi", "name_en": "Iranamadu", "name_ta": "இரணைமடு", "name_si": "ඉරණමඩු", "lat": 9.3220, "lng": 80.3940 }
+    ]
+  },
+  {
+    "id": "vavuniya",
+    "name_en": "Vavuniya",
+    "name_ta": "வவுனியா",
+    "name_si": "වවුනියාව",
+    "hasFullData": false,
+    "places": [
+      { "id": "vavuniya", "districtId": "vavuniya", "name_en": "Vavuniya Bus Stand", "name_ta": "வவுனியா பேருந்து நிலையம்", "name_si": "වවුනියාව බස් නැවතුම්පොළ", "lat": 8.7514, "lng": 80.4971, "isMainStand": true },
+      { "id": "omanthai", "districtId": "vavuniya", "name_en": "Omanthai", "name_ta": "ஓமந்தை", "name_si": "ඕමන්ත", "lat": 8.8820, "lng": 80.5020 },
+      { "id": "puliyankulam", "districtId": "vavuniya", "name_en": "Puliyankulam", "name_ta": "புளியங்குளம்", "name_si": "පුලියන්කුලම්", "lat": 8.9650, "lng": 80.5260 },
+      { "id": "nedunkeny", "districtId": "vavuniya", "name_en": "Nedunkeny", "name_ta": "நெடுங்கேணி", "name_si": "නෙදුන්කේනි", "lat": 8.9960, "lng": 80.6620 }
+    ]
+  },
+  {
+    "id": "mannar",
+    "name_en": "Mannar",
+    "name_ta": "மன்னார்",
+    "name_si": "මන්නාරම",
+    "hasFullData": false,
+    "places": [
+      { "id": "mannar", "districtId": "mannar", "name_en": "Mannar Bus Stand", "name_ta": "மன்னார் பேருந்து நிலையம்", "name_si": "මන්නාරම බස් නැවතුම්පොළ", "lat": 8.9809, "lng": 79.9044, "isMainStand": true }
+    ]
+  },
+  {
+    "id": "trincomalee",
+    "name_en": "Trincomalee",
+    "name_ta": "திருகோணமலை",
+    "name_si": "ත්‍රිකුණාමලය",
+    "hasFullData": false,
+    "places": [
+      { "id": "trincomalee", "districtId": "trincomalee", "name_en": "Trincomalee Bus Stand", "name_ta": "திருகோணமலை பேருந்து நிலையம்", "name_si": "ත්‍රිකුණාමලය බස් නැවතුම්පොළ", "lat": 8.5874, "lng": 81.2152, "isMainStand": true },
+      { "id": "nilaveli", "districtId": "trincomalee", "name_en": "Nilaveli", "name_ta": "நிலாவெளி", "name_si": "නිලාවේලි", "lat": 8.6930, "lng": 81.1920 },
+      { "id": "kuchchaveli", "districtId": "trincomalee", "name_en": "Kuchchaveli", "name_ta": "குச்சவெளி", "name_si": "කුච්චවේලි", "lat": 8.8220, "lng": 81.0960 },
+      { "id": "pulmoddai", "districtId": "trincomalee", "name_en": "Pulmoddai", "name_ta": "புல்மோட்டை", "name_si": "පුල්මොඩෙයි", "lat": 8.9320, "lng": 80.9850 }
+    ]
+  },
+  {
+    "id": "colombo",
+    "name_en": "Colombo",
+    "name_ta": "கொழும்பு",
+    "name_si": "කොළඹ",
+    "hasFullData": false,
+    "places": [
+      { "id": "colombo", "districtId": "colombo", "name_en": "Colombo (Pettah / Bastian Mawatha)", "name_ta": "கொழும்பு (புறக்கோட்டை)", "name_si": "කොළඹ (පිටකොටුව)", "lat": 6.9344, "lng": 79.8528, "isMainStand": true }
+    ]
+  },
+  {
+    "id": "ampara",
+    "name_en": "Ampara",
+    "name_ta": "அம்பாறை",
+    "name_si": "අම්පාර",
+    "hasFullData": false,
+    "places": [
+      { "id": "ampara", "districtId": "ampara", "name_en": "Ampara Bus Stand", "name_ta": "அம்பாறை பேருந்து நிலையம்", "name_si": "අම්පාර බස් නැවතුම්පොළ", "lat": 7.2975, "lng": 81.6747, "isMainStand": true }
+    ]
+  },
+  {
+    "id": "batticaloa",
+    "name_en": "Batticaloa",
+    "name_ta": "மட்டக்களப்பு",
+    "name_si": "මඩකලපුව",
+    "hasFullData": false,
+    "places": [
+      { "id": "batticaloa", "districtId": "batticaloa", "name_en": "Batticaloa", "name_ta": "மட்டக்களப்பு", "name_si": "මඩකලපුව", "lat": 7.7170, "lng": 81.7000, "isMainStand": true }
+    ]
+  },
+  {
+    "id": "hambantota",
+    "name_en": "Hambantota",
+    "name_ta": "அம்பாந்தோட்டை",
+    "name_si": "හම්බන්තොට",
+    "hasFullData": false,
+    "places": [
+      { "id": "tangalle", "districtId": "hambantota", "name_en": "Tangalle", "name_ta": "தங்கல்ல", "name_si": "තංගල්ල", "lat": 6.0242, "lng": 80.7944, "isMainStand": true }
+    ]
+  },
+  { "id": "anuradhapura", "name_en": "Anuradhapura", "name_ta": "அனுராதபுரம்", "name_si": "අනුරාධපුරය", "hasFullData": false, "places": [] },
+  { "id": "polonnaruwa", "name_en": "Polonnaruwa", "name_ta": "பொலன்னறுவை", "name_si": "පොළොන්නරුව", "hasFullData": false, "places": [] },
+  { "id": "kandy", "name_en": "Kandy", "name_ta": "கண்டி", "name_si": "මහනුවර", "hasFullData": false, "places": [] },
+  { "id": "matale", "name_en": "Matale", "name_ta": "மாத்தளை", "name_si": "මාතලේ", "hasFullData": false, "places": [] },
+  { "id": "nuwara_eliya", "name_en": "Nuwara Eliya", "name_ta": "நுவரெலியா", "name_si": "නුවරඑළිය", "hasFullData": false, "places": [] },
+  { "id": "gampaha", "name_en": "Gampaha", "name_ta": "கம்பஹா", "name_si": "ගම්පහ", "hasFullData": false, "places": [] },
+  { "id": "kalutara", "name_en": "Kalutara", "name_ta": "களுத்துறை", "name_si": "කළුතර", "hasFullData": false, "places": [] },
+  { "id": "galle", "name_en": "Galle", "name_ta": "காலி", "name_si": "ගාල්ල", "hasFullData": false, "places": [] },
+  { "id": "matara", "name_en": "Matara", "name_ta": "மாத்தறை", "name_si": "මාතර", "hasFullData": false, "places": [] },
+  { "id": "kurunegala", "name_en": "Kurunegala", "name_ta": "குருநாகல்", "name_si": "කුරුණෑගල", "hasFullData": false, "places": [] },
+  { "id": "puttalam", "name_en": "Puttalam", "name_ta": "புத்தளம்", "name_si": "පුත්තලම", "hasFullData": false, "places": [] },
+  { "id": "badulla", "name_en": "Badulla", "name_ta": "பதுளை", "name_si": "බදුල්ල", "hasFullData": false, "places": [] },
+  { "id": "monaragala", "name_en": "Monaragala", "name_ta": "மொனராகலை", "name_si": "මොණරාගල", "hasFullData": false, "places": [] },
+  { "id": "ratnapura", "name_en": "Ratnapura", "name_ta": "இரத்தினபுரி", "name_si": "රත්නපුර", "hasFullData": false, "places": [] },
+  { "id": "kegalle", "name_en": "Kegalle", "name_ta": "கேகாலை", "name_si": "කෑගල්ල", "hasFullData": false, "places": [] }
+]
