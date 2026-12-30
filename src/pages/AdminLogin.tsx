@@ -23,7 +23,13 @@ export default function AdminLogin() {
     register,
     handleSubmit,
     formState: { errors, isSubmitting },
-  } = useForm<FormValues>({ resolver: zodResolver(schema) });
+  } = useForm<FormValues>({
+    resolver: zodResolver(schema),
+    defaultValues: {
+      email: 'admin@travels.lk',
+      password: 'password123',
+    },
+  });
 
   const onSubmit = async (values: FormValues) => {
     setAuthError(null);
@@ -71,7 +77,7 @@ export default function AdminLogin() {
                 id="adm-email"
                 type="email"
                 autoComplete="username"
-                placeholder="admin@..."
+                placeholder="admin@travels.lk"
                 {...register('email')}
                 className={inputBaseClass}
               />

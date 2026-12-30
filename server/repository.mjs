@@ -1,7 +1,19 @@
 import { getSupabaseClient, isSupabaseConfigured } from './supabase.mjs';
+import {
+  buildSeedBuses,
+  buildSeedDistricts,
+  buildSeedFleet,
+  buildSeedRoutes,
+  buildSeedStationContacts,
+  buildSeedTouristPlaces,
+  buildSeedUsers,
+  buildSeedVehicles,
+} from './seed-data.mjs';
 
 let sqliteModulePromise = null;
 let sqliteInitialized = false;
+let supabaseSeeded = false;
+let supabaseSeedPromise = null;
 
 async function getSqlite() {
   if (!sqliteModulePromise) {
@@ -19,8 +31,110 @@ export function getStorageMode() {
   return isSupabaseConfigured() ? 'supabase' : 'sqlite';
 }
 
+async function getSupabaseCount(sb, table) {
+  const { count, error } = await sb.from(table).select('id', { count: 'exact', head: true });
+  if (error) {
+    console.error(`[Supabase Seed Check Error: ${table}]`, error.message);
+    throw error;
+  }
+  return count ?? 0;
+}
+
+async function insertIgnoreSupabase(sb, table, rows) {
+  if (!rows.length) return 0;
+  const { error } = await sb.from(table).upsert(rows, {
+    onConflict: 'id',
+    ignoreDuplicates: true,
+  });
+  if (error) {
+    console.error(`[Supabase Seed Insert Error: ${table}]`, error.message);
+    throw error;
+  }
+  return rows.length;
+}
+
+export async function seedSupabaseIfEmpty({ forceCatalog = false } = {}) {
+  if (!isSupabaseConfigured()) {
+    return { skipped: true, reason: 'not-supabase' };
+  }
+  const sb = getSupabaseClient();
+  const now = new Date().toISOString();
+  const seeded = {};
+
+  const tableJobs = [
+    ['districts', () => buildSeedDistricts()],
+    ['routes', () => buildSeedRoutes()],
+    ['bus_fleet', () => buildSeedFleet(now)],
+    ['buses', () => buildSeedBuses(now)],
+    ['vehicles', () => buildSeedVehicles(now)],
+    ['tourist_places', () => buildSeedTouristPlaces()],
+    ['station_contacts', () => buildSeedStationContacts()],
+  ];
+
+  await Promise.all(
+    tableJobs.map(async ([table, buildRows]) => {
+      const existingCount = await getSupabaseCount(sb, table);
+      if (forceCatalog || existingCount === 0) {
+        seeded[table] = await insertIgnoreSupabase(sb, table, buildRows());
+      } else {
+        seeded[table] = 0;
+      }
+    })
+  );
+
+  // Seed missing demo station/owner accounts without overwriting existing admins.
+  // Only insert default usr-admin if ADMIN_EMAIL/ADMIN_PASSWORD is NOT configured and no admin exists.
+  const hasEnvAdmin = Boolean(
+    String(process.env.ADMIN_EMAIL || '').trim() &&
+      String(process.env.ADMIN_PASSWORD || '').length >= 6
+  );
+  const { count: adminCount } = await sb
+    .from('users')
+    .select('id', { count: 'exact', head: true })
+    .eq('role', 'admin');
+  const includeAdmin = !hasEnvAdmin && (adminCount ?? 0) === 0;
+  const { count: userCount } = await sb
+    .from('users')
+    .select('id', { count: 'exact', head: true });
+  if (forceCatalog || (userCount ?? 0) <= 1) {
+    const seedUsers = buildSeedUsers({ now, includeAdmin });
+    const { data: existingUsers } = await sb.from('users').select('email');
+    const existingEmails = new Set(
+      (existingUsers || []).map((u) => String(u.email || '').trim().toLowerCase())
+    );
+    const missingUsers = seedUsers.filter(
+      (u) => !existingEmails.has(String(u.email || '').trim().toLowerCase())
+    );
+    seeded.users = missingUsers.length
+      ? await insertIgnoreSupabase(sb, 'users', missingUsers)
+      : 0;
+  } else {
+    seeded.users = 0;
+  }
+
+  const totalInserted = Object.values(seeded).reduce((sum, n) => sum + Number(n || 0), 0);
+  if (totalInserted > 0) {
+    console.log('[Supabase Auto-Seed] Populated missing rows:', seeded);
+  }
+  return { ok: true, seeded, totalInserted };
+}
+
 export async function ensureDbReady() {
-  if (isSupabaseConfigured()) return;
+  if (isSupabaseConfigured()) {
+    if (supabaseSeeded) return;
+    if (!supabaseSeedPromise) {
+      supabaseSeedPromise = seedSupabaseIfEmpty()
+        .then(() => {
+          supabaseSeeded = true;
+        })
+        .catch((err) => {
+          supabaseSeedPromise = null;
+          console.error('[Supabase Auto-Seed Failed]', err instanceof Error ? err.message : err);
+        });
+    }
+    await supabaseSeedPromise;
+    return;
+  }
   if (process.env.VERCEL) {
     throw new Error('SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY must be set in Vercel Environment Variables.');
   }

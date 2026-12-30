@@ -12,6 +12,7 @@ import {
   findUserById,
   insertUser,
   listUsersByRole,
+  seedSupabaseIfEmpty,
   updateUser,
 } from './repository.mjs';
 
@@ -149,6 +150,16 @@ export function registerAdminRoutes(app, { broadcastEvent } = {}) {
           normalizeEmail(process.env.ADMIN_EMAIL) && String(process.env.ADMIN_PASSWORD || '').length >= 6
         ),
       });
+    } catch (err) {
+      next(err);
+    }
+  });
+
+  app.post('/api/admin/:appId/seed', requireRole('admin'), async (req, res, next) => {
+    try {
+      if (!assertAppId(req, res)) return;
+      const result = await seedSupabaseIfEmpty({ forceCatalog: true });
+      res.json({ appId: APP_ID, ...result });
     } catch (err) {
       next(err);
     }

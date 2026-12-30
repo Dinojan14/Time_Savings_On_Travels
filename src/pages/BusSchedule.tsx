@@ -48,6 +48,7 @@ export default function BusSchedule() {
   const [allPlaces, setAllPlaces] = useState<Place[]>([]);
   const [allRoutes, setAllRoutes] = useState<Route[]>([]);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState<string | null>(null);
 
   const [selectedDate, setSelectedDate] = useState<Date>(new Date());
   const [calendarOpen, setCalendarOpen] = useState(false);
@@ -74,27 +75,34 @@ export default function BusSchedule() {
   useEffect(() => {
     let active = true;
     async function load() {
-      const [dList, pList, rList] = await Promise.all([
-        getDistricts(),
-        getAllPlaces(),
-        getAllRoutes(),
-      ]);
-      if (!active) return;
-      setDistricts(dList);
-      setAllPlaces(pList);
-      setAllRoutes(rList);
+      try {
+        const [dList, pList, rList] = await Promise.all([
+          getDistricts(),
+          getAllPlaces(),
+          getAllRoutes(),
+        ]);
+        if (!active) return;
+        setDistricts(dList);
+        setAllPlaces(pList);
+        setAllRoutes(rList);
 
-      const paramFrom = searchParams.get('from');
-      if (paramFrom) {
-        const found = pList.find((p) => p.id === paramFrom);
-        if (found) {
-          setStartDistrictId(found.districtId);
-          setStartPlaceId(found.id);
+        const paramFrom = searchParams.get('from');
+        if (paramFrom) {
+          const found = pList.find((p) => p.id === paramFrom);
+          if (found) {
+            setStartDistrictId(found.districtId);
+            setStartPlaceId(found.id);
+          }
         }
+        setLoadError(null);
+      } catch (err) {
+        if (!active) return;
+        setLoadError(err instanceof Error ? err.message : 'Unable to load schedule data.');
+      } finally {
+        if (active) setLoading(false);
       }
-      setLoading(false);
     }
-    load();
+    void load();
     return () => {
       active = false;
     };
@@ -289,6 +297,12 @@ export default function BusSchedule() {
           </Link>
         </div>
       </div>
+
+      {loadError && (
+        <div role="alert" className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-semibold text-red-900">
+          {loadError}
+        </div>
+      )}
 
       <section className="rounded-2xl border border-blue-200 bg-white p-4 sm:p-5 shadow-sm">
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 items-end">

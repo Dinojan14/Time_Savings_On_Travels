@@ -19,12 +19,23 @@ export default function BusContacts() {
   const { currentLanguage } = useLanguage();
 
   const [contacts, setContacts] = useState<BusStationContact[]>([]);
+  const [error, setError] = useState<string | null>(null);
   const [districtFilter, setDistrictFilter] = useState('all');
   const [opFilter, setOpFilter] = useState<'all' | 'sltb' | 'private' | 'hotline'>('all');
   const [query, setQuery] = useState('');
 
   useEffect(() => {
-    getStationContacts().then(setContacts);
+    let active = true;
+    getStationContacts()
+      .then((list) => {
+        if (active) setContacts(list);
+      })
+      .catch((err) => {
+        if (active) setError(err instanceof Error ? err.message : 'Unable to load station contacts.');
+      });
+    return () => {
+      active = false;
+    };
   }, []);
 
   const districts = useMemo(() => {
@@ -96,6 +107,12 @@ export default function BusContacts() {
       </div>
 
       {/* Filters */}
+      {error && (
+        <div role="alert" className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-semibold text-red-900">
+          {error}
+        </div>
+      )}
+
       <div className="rounded-2xl border border-blue-200 bg-white p-4 shadow-sm grid gap-3 md:grid-cols-12 items-center">
         <div className="md:col-span-5 relative">
           <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" aria-hidden="true" />

@@ -122,7 +122,13 @@ export default function AdminPortalLink() {
   const [tpCategory, setTpCategory] = useState('Nature & Lagoon');
   const [tpDesc, setTpDesc] = useState('');
 
-  const loginForm = useForm<LoginFormValues>({ resolver: zodResolver(loginSchema) });
+  const loginForm = useForm<LoginFormValues>({
+    resolver: zodResolver(loginSchema),
+    defaultValues: {
+      email: 'admin@travels.lk',
+      password: 'password123',
+    },
+  });
   const createForm = useForm<CreateAdminFormValues>({
     resolver: zodResolver(createAdminSchema),
     defaultValues: { stationName: 'Master Admin Desk' },

@@ -25,6 +25,7 @@ export default function VehicleRent() {
   const [allPlaces, setAllPlaces] = useState<Place[]>([]);
   const [vehicles, setVehicles] = useState<Vehicle[]>([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
 
   const [filters, setFilters] = useState<VehicleFilters>({
@@ -38,17 +39,31 @@ export default function VehicleRent() {
 
   const loadVehicles = useCallback(async (f: VehicleFilters) => {
     setLoading(true);
-    const list = await getVehicles(f);
-    setVehicles(list);
-    setLoading(false);
+    setError(null);
+    try {
+      const list = await getVehicles(f);
+      setVehicles(list);
+    } catch (err) {
+      setVehicles([]);
+      setError(err instanceof Error ? err.message : 'Unable to load vehicles.');
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
+  const loadMeta = useCallback(async () => {
+    try {
+      const [dList, pList] = await Promise.all([getDistricts(), getAllPlaces()]);
+      setDistricts(dList);
+      setAllPlaces(pList);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Unable to load districts.');
+    }
   }, []);
 
   useEffect(() => {
-    Promise.all([getDistricts(), getAllPlaces()]).then(([dList, pList]) => {
-      setDistricts(dList);
-      setAllPlaces(pList);
-    });
-    loadVehicles(filters);
+    void loadMeta();
+    void loadVehicles(filters);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -119,6 +134,25 @@ export default function VehicleRent() {
         </div>
       </div>
 
+      {error && (
+        <div
+          role="alert"
+          className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-semibold text-red-900"
+        >
+          <span>{error}</span>
+          <button
+            type="button"
+            onClick={() => {
+              void loadMeta();
+              void loadVehicles(filters);
+            }}
+            className="rounded-lg bg-red-700 px-3 py-1.5 text-xs font-bold text-white hover:bg-red-800"
+          >
+            Retry
+          </button>
+        </div>
+      )}
+
       <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-rose-200 bg-white p-4 shadow-sm">
         <div className="flex flex-1 min-w-[220px] items-center gap-3">
           <label
@@ -131,14 +165,19 @@ export default function VehicleRent() {
             id="veh-district"
             value={filters.districtId}
             onChange={(e) => handleDistrictChange(e.target.value)}
-            className="w-full max-w-xs rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2 text-sm font-semibold text-slate-900"
+            disabled={districts.length === 0}
+            className="w-full max-w-xs rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2 text-sm font-semibold text-slate-900 disabled:opacity-60"
           >
-            {districts.map((d) => (
-              <option key={d.id} value={d.id}>
-                {getLocalizedName(d, currentLanguage)}
-                {!d.hasFullData ? ' (Coming soon)' : ''}
-              </option>
-            ))}
+            {districts.length === 0 ? (
+              <option value="">No districts available</option>
+            ) : (
+              districts.map((d) => (
+                <option key={d.id} value={d.id}>
+                  {getLocalizedName(d, currentLanguage)}
+                  {!d.hasFullData ? ' (Coming soon)' : ''}
+                </option>
+              ))
+            )}
           </select>
         </div>
 
@@ -177,8 +216,20 @@ export default function VehicleRent() {
           ) : vehicles.length === 0 ? (
             <div className="rounded-2xl border border-dashed border-slate-300 bg-white/90 p-10 text-center">
               <Car className="mx-auto mb-3 h-10 w-10 text-slate-400" aria-hidden="true" />
-              <h2 className="text-lg font-bold text-slate-900">{t('vehicle.emptyTitle')}</h2>
-              <p className="mt-1 text-sm text-slate-600">{t('vehicle.emptyDesc')}</p>
+              <h2 className="text-lg font-bold text-slate-900">
+                {error
+                  ? 'Could not load vehicles right now'
+                  : districts.length === 0
+                    ? 'Database is waiting for initial data'
+                    : t('vehicle.emptyTitle')}
+              </h2>
+              <p className="mt-1 text-sm text-slate-600">
+                {error
+                  ? error
+                  : districts.length === 0
+                    ? 'Run the seed script or sync your database to load districts and vehicles.'
+                    : t('vehicle.emptyDesc')}
+              </p>
             </div>
           ) : (
             <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">

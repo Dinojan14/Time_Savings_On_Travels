@@ -39,6 +39,10 @@ export default function Login() {
     formState: { errors, isSubmitting },
   } = useForm<FormValues>({
     resolver: zodResolver(schema),
+    defaultValues: {
+      email: 'mtv.private@travels.lk',
+      password: 'password123',
+    },
   });
 
   const onSubmit = async (values: FormValues) => {
