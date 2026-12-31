@@ -72,6 +72,11 @@ export function Footer() {
                 {t('nav.feedback')}
               </Link>
             </li>
+            <li>
+              <Link to="/report" className="font-semibold text-busNavy hover:underline">
+                Project Report (PDF)
+              </Link>
+            </li>
           </ul>
         </div>
 

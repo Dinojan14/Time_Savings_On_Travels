@@ -24,6 +24,7 @@ const AdminPortalLink = lazy(() => import('./pages/AdminPortalLink'));
 const About = lazy(() => import('./pages/About'));
 const Contact = lazy(() => import('./pages/Contact'));
 const Feedback = lazy(() => import('./pages/Feedback'));
+const ProjectReport = lazy(() => import('./pages/ProjectReport'));
 const NotFound = lazy(() => import('./pages/NotFound'));
 
 function PageFallback() {
@@ -63,6 +64,7 @@ export default function App() {
                 <Route path="/about" element={<About />} />
                 <Route path="/contact" element={<Contact />} />
                 <Route path="/feedback" element={<Feedback />} />
+                <Route path="/report" element={<ProjectReport />} />
                 <Route path="*" element={<NotFound />} />
               </Routes>
             </Suspense>

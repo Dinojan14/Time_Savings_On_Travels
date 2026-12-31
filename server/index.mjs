@@ -1167,9 +1167,23 @@ registerAdminRoutes(app, { broadcastEvent });
 async function mountLocalFrontend() {
   if (IS_VERCEL) return;
   if (fs.existsSync(DIST_DIR)) {
-    app.use(express.static(DIST_DIR));
+    app.use(
+      express.static(DIST_DIR, {
+        setHeaders(res, filePath) {
+          if (filePath.toLowerCase().endsWith('.pdf')) {
+            res.setHeader('Content-Type', 'application/pdf');
+            res.setHeader('Content-Disposition', `inline; filename="${path.basename(filePath)}"`);
+            res.setHeader('X-Content-Type-Options', 'nosniff');
+          }
+        },
+      })
+    );
     app.use((req, res, next) => {
-      if (req.method === 'GET' && !req.path.startsWith('/api/')) {
+      if (
+        req.method === 'GET' &&
+        !req.path.startsWith('/api/') &&
+        !req.path.toLowerCase().endsWith('.pdf')
+      ) {
         res.sendFile(path.join(DIST_DIR, 'index.html'));
         return;
       }

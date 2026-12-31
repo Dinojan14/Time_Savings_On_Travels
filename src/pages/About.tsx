@@ -1,5 +1,6 @@
+import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { Bus, Car, Compass, Mail, MessageCircle, Phone, ShieldCheck, Users } from 'lucide-react';
+import { Bus, Car, Compass, Download, FileText, Mail, MessageCircle, Phone, ShieldCheck, Users } from 'lucide-react';
 
 export default function About() {
   const { t } = useTranslation();
@@ -125,6 +126,40 @@ export default function About() {
                 Local Timetable Verification & Trilingual Translations
               </p>
             </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="rounded-3xl border border-blue-200 bg-gradient-to-r from-busNavy to-slate-900 p-6 sm:p-8 text-white shadow-sm">
+        <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+          <div className="space-y-1.5">
+            <p className="text-[11px] font-bold uppercase tracking-widest text-emerald-300">
+              University of Vavuniya · Software Engineering (TICT3153)
+            </p>
+            <h2 className="flex items-center gap-2 text-xl font-extrabold">
+              <FileText className="h-5 w-5 text-emerald-300" aria-hidden="true" />
+              <span>Software Project Report (PDF)</span>
+            </h2>
+            <p className="text-xs sm:text-sm text-blue-100 max-w-xl">
+              View or download the full 7-page academic project report by Makesvaran Dinojan (2022/ICTS/136) with architecture diagram, UI screenshots, and deployment documentation.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-3 shrink-0">
+            <Link
+              to="/report"
+              className="inline-flex items-center justify-center gap-2 rounded-xl bg-white px-4 py-2.5 text-sm font-bold text-busNavy shadow-sm hover:bg-blue-50 transition"
+            >
+              <FileText className="h-4 w-4" aria-hidden="true" />
+              View Report Page
+            </Link>
+            <a
+              href="/Time_Savings_on_Travels_Project_Report.pdf"
+              download="Time_Savings_on_Travels_Project_Report.pdf"
+              className="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600 px-4 py-2.5 text-sm font-bold text-white shadow-sm hover:bg-emerald-500 transition"
+            >
+              <Download className="h-4 w-4" aria-hidden="true" />
+              Download PDF
+            </a>
           </div>
         </div>
       </section>
